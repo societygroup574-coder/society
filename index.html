@@ -372,11 +372,11 @@ input,select,textarea{font-size:16px}
       <label for="lem">📧 Email</label><input id="lem" type="email" autocomplete="email" placeholder="you@gmail.com">
       <button class="btn full" type="button" id="osend">&#128232; Send OTP</button>
       <div id="obox" class="hide">
-        <label for="lotp">🔢 Enter OTP</label><input id="lotp" inputmode="numeric" maxlength="10" autocomplete="one-time-code" placeholder="OTP from your email">
+        <label for="lotp">🔢 Enter OTP</label><input id="lotp" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="one-time-code" placeholder="6-digit code">
         <button class="btn full" type="button" id="overify">&#9989; Verify &amp; sign in</button>
         <div class="lrow"><button class="lnk" type="button" id="oresend">🔄 Resend OTP</button><button class="lnk" type="button" id="ochange">✏️ Change email</button></div>
       </div>
-      <p class="fine">Sign in with Google or with an OTP sent to your email. Your member profile is created automatically.</p>
+      <p class="fine">Sign in with Google or with a 6-digit code sent to your email. Your member profile is created automatically.</p>
     </form>
   </div>
 </section>
@@ -893,7 +893,7 @@ Object.assign(acts,{
  cpall(){const D=cpData();if(cpOpen.size<D.length)D.forEach(c=>cpOpen.add(c.e));else cpOpen.clear();const L=$('#cplist');if(L)L.innerHTML=cpList();const b=$('#cpall');if(b)b.textContent=cpOpen.size?'⬆️ Collapse all':'⬇️ Expand all'}
 });
 let mailNew='';
-const mailCard=()=>`<div class="card mb"><h3>📧 Change my Gmail</h3><p>Current: <b>${esc(me.e)}</b></p>${mailNew?`<p class="hint">We sent an OTP to <b>${esc(mailNew)}</b>.</p><label>🔢 Enter OTP</label><input id="mo" inputmode="numeric" maxlength="10" placeholder="OTP from your new email" autocomplete="one-time-code"><button class="btn full" data-act="mailok">✅ Verify & change</button><button class="btn ghost full" style="margin-top:10px" data-act="mailx">🚫 Cancel</button>`:`<label>📧 New Gmail</label><input id="mn1" type="email" placeholder="new@gmail.com"><button class="btn full" data-act="mailsend">📨 Send OTP</button>`}<p class="hint">Your deposits, loans, role and history stay the same. You will sign in again with the new Gmail.</p></div>`;
+const mailCard=()=>`<div class="card mb"><h3>📧 Change my Gmail</h3><p>Current: <b>${esc(me.e)}</b></p>${mailNew?`<p class="hint">We sent an OTP to <b>${esc(mailNew)}</b>.</p><label>🔢 Enter OTP</label><input id="mo" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><button class="btn full" data-act="mailok">✅ Verify & change</button><button class="btn ghost full" style="margin-top:10px" data-act="mailx">🚫 Cancel</button>`:`<label>📧 New Gmail</label><input id="mn1" type="email" placeholder="new@gmail.com"><button class="btn full" data-act="mailsend">📨 Send OTP</button>`}<p class="hint">Your deposits, loans, role and history stay the same. You will sign in again with the new Gmail.</p></div>`;
 V.mail=()=>mailCard();
 Object.assign(acts,{
  async mailsend(){if(!AUTH.ready)return toast('Not available in testing mode');const n=val('mn1').toLowerCase();if(!okMail(n))return toast('Enter a valid Gmail');const a=await sb.rpc('request_email_change',{p_new:n});if(a.error)return toast(a.error.message);const b=await sb.auth.updateUser({email:n});if(b.error)return toast(b.error.message);mailNew=n;toast('OTP sent to '+n);re()},
@@ -909,11 +909,15 @@ $('#lf').onsubmit=e=>e.preventDefault();
 $('#gsign').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back()}});
 const lmsg=(t,ok)=>{const e=$('#lerr');e.textContent=t;e.classList.toggle('ok',!!ok)};
 const lmail=()=>{const e=$('#lem').value.trim().toLowerCase();if(!okMail(e)){lmsg('Enter a valid email');return ''}return e};
-let otpBusy=0;
-const sendOtp=async()=>{const e=lmail();if(!e||otpBusy)return;otpBusy=1;lmsg('Sending OTP...',1);const r=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,emailRedirectTo:back()}});otpBusy=0;if(r.error)return lmsg(r.error.message);$('#lem').disabled=true;$('#osend').classList.add('hide');$('#obox').classList.remove('hide');$('#lotp').value='';$('#lotp').focus();lmsg('OTP sent to '+e,1)};
+let otpBusy=0,otpCool=0;
+const showOtpBox=e=>{$('#lem').disabled=true;$('#osend').classList.add('hide');$('#obox').classList.remove('hide');$('#lotp').value='';$('#lotp').focus();lmsg('Code sent to '+e+' (arrives in a few seconds)',1)};
+const hideOtpBox=()=>{$('#lem').disabled=false;$('#obox').classList.add('hide');$('#osend').classList.remove('hide')};
+const coolDown=()=>{const b=$('#oresend');otpCool=30;b.disabled=true;const t=setInterval(()=>{otpCool--;if(otpCool<=0){clearInterval(t);b.disabled=false;b.textContent='\u{1F504} Resend OTP'}else b.textContent='\u{1F504} Resend in '+otpCool+'s'},1000)};
+const sendOtp=()=>{const e=lmail();if(!e||otpBusy||otpCool>0)return;otpBusy=1;showOtpBox(e);coolDown();
+ sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,emailRedirectTo:back()}}).then(r=>{otpBusy=0;if(r.error){otpCool=0;$('#oresend').disabled=false;$('#oresend').textContent='\u{1F504} Resend OTP';hideOtpBox();lmsg(r.error.message)}}).catch(x=>{otpBusy=0;otpCool=0;$('#oresend').disabled=false;hideOtpBox();lmsg('Could not send OTP. Check internet and try again.')})};
 $('#osend').onclick=sendOtp;$('#oresend').onclick=sendOtp;
-$('#ochange').onclick=()=>{$('#lem').disabled=false;$('#obox').classList.add('hide');$('#osend').classList.remove('hide');lmsg('');$('#lem').focus()};
-$('#overify').onclick=async()=>{const e=lmail(),t=$('#lotp').value.trim();if(!e)return;if(t.length<6)return lmsg('Enter the OTP from your email');lmsg('Verifying...',1);const r=await sb.auth.verifyOtp({email:e,token:t,type:'email'});if(r.error)lmsg(r.error.message)};
+$('#ochange').onclick=()=>{hideOtpBox();lmsg('');$('#lem').focus()};
+$('#overify').onclick=async()=>{const e=lmail(),t=$('#lotp').value.trim();if(!e)return;if(!/^\d{6}$/.test(t))return lmsg('Enter the 6-digit code from your email');lmsg('Verifying...',1);let r=await sb.auth.verifyOtp({email:e,token:t,type:'email'});if(r.error)r=await sb.auth.verifyOtp({email:e,token:t,type:'signup'});if(r.error)lmsg(r.error.message.indexOf('expired')>-1||r.error.message.indexOf('invalid')>-1?'Wrong or expired code. Tap Resend OTP.':r.error.message)};
 $('#lem').onkeydown=e=>{if(e.key==='Enter')$('#osend').click()};
 $('#lotp').onkeydown=e=>{if(e.key==='Enter')$('#overify').click()};
 sb.auth.onAuthStateChange((ev,ss)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>{const p=prompt('New password (6+ characters)');if(p)sb.auth.updateUser({password:p}).then(r=>toast(r.error?r.error.message:'Password updated'))},0);else if(ss&&ss.user&&!me)setTimeout(()=>enter(ss.user.email),0);else if(!ss)document.body.classList.remove('rest')});
