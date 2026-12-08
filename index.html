@@ -259,17 +259,10 @@ aside{background:linear-gradient(180deg,#0b1030,#161650)}
     <form class="lbox" id="lf" novalidate>
       <h2>Welcome &#128081;</h2>
       <small>Sign in to your <span class="sn">Society</span> account</small>
-      <label for="le">&#128231; Email</label>
-      <input id="le" type="email" placeholder="you@gmail.com" autocomplete="email">
-      <label for="lpw">&#128273; Password</label>
-      <input id="lpw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
       <div class="err" id="lerr"></div>
-      <button class="gbtn" type="submit">&#128231; Sign in with Email</button>
-      <button class="gbtn" type="button" id="signup" style="margin-top:10px">&#10133; Create new account</button>
-      <button class="gbtn" type="button" id="gsign" style="margin-top:10px"><span class="gl">G</span>Continue with Google</button>
-      <button class="skip" type="button" id="forgot">Forgot password?</button>
-      <button class="skip" type="button" id="testlogin" style="display:block">🧪 Testing: skip login</button>
-      <p class="fine">New here? Create an account or use Google. Your member profile is created automatically.</p>
+      <button class="gbtn" type="button" id="gsign"><span class="gl">G</span>Continue with Google</button>
+      <button class="skip" type="button" id="testlogin" style="display:block">&#129514; Testing: skip login</button>
+      <p class="fine">Sign in with your Gmail through Google. Your member profile is created automatically.</p>
     </form>
   </div>
 </section>
@@ -394,7 +387,7 @@ $('#splash').onclick=endSplash;setTimeout(endSplash,reduced?600:4600);
 const c=$('#city');for(let i=0;i<9;i++){const b=document.createElement('div');b.className='bld';b.style.height=(38+Math.random()*58)+'%';b.style.animationDelay=(.6+i*.12)+'s';const n=6+Math.floor(Math.random()*12);for(let j=0;j<n;j++){const w=document.createElement('div');w.className='win'+(Math.random()>.55?' on':'');w.style.animationDelay=Math.random()*4+'s';b.appendChild(w)}c.appendChild(b)}})();
 /* ---- login ---- */
 const nameFrom=e=>e.split('@')[0].split(/[._\-0-9]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')||'New Member';
-function logout(){sb.auth.signOut();$('#tbtn').classList.add('hide');me=null;AUTH.staff=0;AUTH.ready=0;entering=0;setName();document.body.classList.remove('cust');$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#le').value='';side.classList.remove('open')}
+function logout(){sb.auth.signOut();$('#tbtn').classList.add('hide');me=null;AUTH.staff=0;AUTH.ready=0;entering=0;setName();document.body.classList.remove('cust');$('#app').classList.add('hide');$('#login').classList.remove('hide');side.classList.remove('open')}
 
 /* ---- navigation ---- */
 const curKey=()=>me.r==='member'?'m'+S.members.findIndex(x=>x.id===me.mid):'u'+S.users.indexOf(me);
@@ -668,11 +661,9 @@ $('#view').onclick=e=>{const b=e.target.closest('[data-act]');if(b&&acts[b.datas
 $('#view').oninput=e=>{if(['aa','am'].includes(e.target.id))calc()};
 $('#view').onchange=e=>{if(e.target.id==='tr')fillPerms();if(e.target.id==='lp')calc();if(e.target.id==='tpick'){const m=S.members.find(x=>x.e===e.target.value);if(m){$('#tn').value=m.n;$('#te').value=m.e}}};
 const okMail=e=>/^\S+@\S+\.\S+$/.test(e),back=()=>location.origin+location.pathname;
-$('#lf').onsubmit=async ev=>{ev.preventDefault();const e=val('le').toLowerCase(),p=$('#lpw').value;if(!okMail(e)||!p){$('#lerr').textContent='Enter your email and password.';return}$('#lerr').textContent='';const r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)$('#lerr').textContent=r.error.message};
-$('#signup').onclick=async()=>{const e=val('le').toLowerCase(),p=$('#lpw').value;if(!okMail(e)||p.length<6){$('#lerr').textContent='Enter a valid email and a password of 6+ characters.';return}const r=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:back()}});$('#lerr').textContent=r.error?r.error.message:(r.data.session?'':'Check your email and click the confirmation link, then sign in.')};
+$('#lf').onsubmit=e=>e.preventDefault();
 $('#gsign').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back()}});
 $('#testlogin').onclick=()=>{S=JSON.parse(JSON.stringify(D0));S.locks={};S.fundVal=0;AUTH.ready=0;AUTH.staff=1;me=S.users[0];setName();$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#whoMail').textContent='testing (demo data)';buildNav();$('#tbtn').classList.remove('hide')};
-$('#forgot').onclick=async()=>{const e=val('le').toLowerCase();if(!okMail(e)){$('#lerr').textContent='Type your email first.';return}const r=await sb.auth.resetPasswordForEmail(e,{redirectTo:back()});$('#lerr').textContent=r.error?r.error.message:'Password reset link sent to your email.'};
 sb.auth.onAuthStateChange((ev,ss)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>{const p=prompt('New password (6+ characters)');if(p)sb.auth.updateUser({password:p}).then(r=>toast(r.error?r.error.message:'Password updated'))},0);else if(ss&&ss.user&&!me)setTimeout(()=>enter(ss.user.email),0)});
 
 </script>
