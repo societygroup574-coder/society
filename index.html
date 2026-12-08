@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061552">
+<meta name="color-scheme" content="light dark">
 <title>Society</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#052e26;--navy2:#0c5445;--gold:#c9a227;--gold2:#f2d472;--ink:#0f2a23;--mut:#5b7f73;--line:#cfe9dd;--ok:#1f8a5b;--bad:#b3362f;--card:#fff;--bg:#eef9f4;--ivory:#e3f5ed;--new:#e0492f}
-@media(prefers-color-scheme:dark){:root{--bg:#03160f;--card:#0a2a22;--ink:#e8fff6;--mut:#9fd0bf;--line:#1c4a3e;--ivory:#0f3a2f}}
+:root{--navy:#050c2e;--navy2:#0c1954;--gold:#c9a227;--gold2:#f2d472;--ink:#0f152a;--mut:#5b667f;--line:#cfdae9;--ok:#1f8a5b;--bad:#b3362f;--card:#fff;--bg:#eef3f9;--ivory:#e3eaf5;--new:#e0492f}
+@media(prefers-color-scheme:dark){:root{--bg:#030916;--card:#0a112a;--ink:#e8f0ff;--mut:#9faed0;--line:#1c264a;--ivory:#0f193a}}
 *{box-sizing:border-box;margin:0}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
@@ -15,15 +17,15 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hide{display:none!important}
 /* ===== splash ===== */
-#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#11705c,#021a15 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff;transition:opacity .8s;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#112270,#02061a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff;transition:opacity .8s;cursor:pointer}
 #splash.out{opacity:0;pointer-events:none}
 .spname{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(46px,10vw,92px);display:flex;flex-wrap:wrap;justify-content:center;padding:0 20px;text-align:center;line-height:1.1}
 .spname span{display:inline-block;background:linear-gradient(180deg,#fff7d6,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent;animation:letter .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes letter{from{opacity:0;transform:translateY(40px) scale(.9);filter:blur(6px)}}
 .splogo{width:130px;height:130px;animation:logoIn 1s 1.6s both;filter:drop-shadow(0 0 22px #f2d47255)}
 @keyframes logoIn{from{opacity:0;transform:scale(.6)}}
-.sptag{color:#d3f2e8;letter-spacing:.04em;animation:letter 1s 3.1s both}
-.skiphint{position:absolute;bottom:26px;font-size:13px;color:#8fc9b8;animation:letter 1s 1s both}
+.sptag{color:#d3dcf2;letter-spacing:.04em;animation:letter 1s 3.1s both}
+.skiphint{position:absolute;bottom:26px;font-size:13px;color:#8f9ec9;animation:letter 1s 1s both}
 .dr{fill:none;stroke:url(#gg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .pop{animation:popin .6s 2.4s both}
@@ -32,48 +34,48 @@ button{font:inherit;cursor:pointer}
 .lg .dr,.lg .pop{animation:none;stroke-dashoffset:0}
 /* ===== login ===== */
 #login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:var(--navy);color:#fff}
-.scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#021a15,#0c5445 70%,#1a8a70);padding:48px;display:flex;flex-direction:column}
+.scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#02061a,#0c1954 70%,#1a308a);padding:48px;display:flex;flex-direction:column}
 .scene .sl{width:84px;height:84px;position:relative;z-index:2;animation:logoIn 1s .3s both;filter:drop-shadow(0 0 18px #f2d47255)}
 .scene h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1.05;margin-top:16px;position:relative;z-index:2;background:linear-gradient(100deg,#fff7d6 20%,#d4af37 45%,#fff7d6 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{to{background-position:-200% 0}}
-.scene p{color:#d3f2e8;margin-top:12px;max-width:380px;position:relative;z-index:2}
+.scene p{color:#d3dcf2;margin-top:12px;max-width:380px;position:relative;z-index:2}
 .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite}
 @keyframes tw{50%{opacity:.15}}
 .moon{position:absolute;right:12%;top:14%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d6,#f2d472);box-shadow:0 0 60px 20px #f2d47233;animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-14px)}}
 .city{position:absolute;left:0;right:0;bottom:0;height:44%;display:flex;align-items:flex-end;gap:6px;padding:0 20px;z-index:1}
-.bld{flex:1;background:#063a30;border:1px solid #2fa386;border-bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;align-content:start;transform-origin:bottom;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.bld{flex:1;background:#060e3a;border:1px solid #2f48a3;border-bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;align-content:start;transform-origin:bottom;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{transform:scaleY(0)}}
-.win{height:8px;background:#0f5a49;border-radius:1px}
+.win{height:8px;background:#0f1d5a;border-radius:1px}
 .win.on{background:var(--gold2);box-shadow:0 0 8px #f2d472aa;animation:tw 4s infinite}
-.panel{display:flex;align-items:center;justify-content:center;padding:32px;background:radial-gradient(circle at 80% 0,#11705c,var(--navy) 60%)}
+.panel{display:flex;align-items:center;justify-content:center;padding:32px;background:radial-gradient(circle at 80% 0,#112270,var(--navy) 60%)}
 .lbox{width:100%;max-width:400px;background:#ffffff0d;border:1px solid #d4af3766;border-radius:18px;padding:34px 30px;backdrop-filter:blur(8px);animation:pop .9s .4s both}
 @keyframes pop{from{opacity:0;transform:translateY(26px) scale(.97)}}
 .lbox h2{font-size:34px}
-.lbox small{color:#b7e3d4}
+.lbox small{color:#b7c5e3}
 .lbox label{color:#fff}
-.lbox input{background:#052e2699;border-color:#d4af3755;color:#fff}
-.gbtn{width:100%;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#0f2a23;border:0;border-radius:12px;padding:13px;font-weight:600;position:relative;overflow:hidden}
+.lbox input{background:#050c2e99;border-color:#d4af3755;color:#fff}
+.gbtn{width:100%;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#0f152a;border:0;border-radius:12px;padding:13px;font-weight:600;position:relative;overflow:hidden}
 .gbtn:before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#f2d47299,transparent);transform:skewX(-20deg);animation:sheen 3.5s 2s infinite}
 @keyframes sheen{to{left:130%}}
 .gl{width:24px;height:24px;border-radius:50%;border:1px solid #ddd;display:grid;place-items:center;font-weight:700;color:#4285f4}
 .err{color:#ff9b94;font-size:14px;margin-top:10px;min-height:18px}
-.fine{color:#b7e3d4;font-size:13px;margin-top:16px}
-.or{display:flex;align-items:center;gap:10px;color:#8fc9b8;font-size:12px;margin:18px 0 4px}.or:before,.or:after{content:'';flex:1;height:1px;background:#d4af3744}
+.fine{color:#b7c5e3;font-size:13px;margin-top:16px}
+.or{display:flex;align-items:center;gap:10px;color:#8f9ec9;font-size:12px;margin:18px 0 4px}.or:before,.or:after{content:'';flex:1;height:1px;background:#d4af3744}
 .lbox .btn{margin-top:14px}.lbox .lnk{background:none;border:0;color:#f2d472;font-size:13px;text-decoration:underline;padding:0;margin-top:12px}.lbox .lrow{display:flex;justify-content:space-between;gap:10px}
 .lbox .ok{color:#8fe3a8}
-.skip{background:none;border:0;color:#8fc9b8;font-size:12px;margin-top:14px;text-decoration:underline}
+.skip{background:none;border:0;color:#8f9ec9;font-size:12px;margin-top:14px;text-decoration:underline}
 /* ===== app ===== */
 #app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
 aside{background:var(--navy);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;overflow:auto}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid #d4af3744;margin-bottom:10px}
 .brand b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;line-height:1.1}
-.nav{background:none;border:0;color:#d3f2e8;text-align:left;padding:10px 12px;border-radius:9px;width:100%;display:flex;justify-content:space-between;align-items:center}
+.nav{background:none;border:0;color:#d3dcf2;text-align:left;padding:10px 12px;border-radius:9px;width:100%;display:flex;justify-content:space-between;align-items:center}
 .nav:hover{background:#ffffff12}
 .nav.act{background:#d4af3726;color:var(--gold2);box-shadow:inset 3px 0 var(--gold)}
 .bdg{background:var(--gold);color:#2a2100;border-radius:10px;font-size:12px;font-weight:600;padding:0 8px;min-width:22px;text-align:center}
-.who{margin-top:auto;padding:12px 4px 0;border-top:1px solid #d4af3744;font-size:13px;color:#d3f2e8}
-.who select{margin-top:6px;background:#052e2699;color:#fff;border-color:#d4af3755}
+.who{margin-top:auto;padding:12px 4px 0;border-top:1px solid #d4af3744;font-size:13px;color:#d3dcf2}
+.who select{margin-top:6px;background:#050c2e99;color:#fff;border-color:#d4af3755}
 main{padding:26px clamp(16px,3vw,44px) 60px;max-width:1100px}
 .top{display:flex;align-items:center;margin-bottom:22px;gap:10px;flex-wrap:wrap}
 .top h2{font-size:36px;margin-left:4px}
@@ -85,9 +87,9 @@ main{padding:26px clamp(16px,3vw,44px) 60px;max-width:1100px}
 .newtag{display:inline-block;background:var(--new);color:#fff;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:600;margin-left:6px;vertical-align:middle}
 .vip{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a2100;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 10px #052e260d}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 10px #050c2e0d}
 .stat{background:linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;border-color:#d4af3755}
-.stat span{font-size:14px;color:#d3f2e8}
+.stat span{font-size:14px;color:#d3dcf2}
 .stat b{display:block;font-size:32px;font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--gold2);margin-top:2px}
 .card h3{font-size:24px;margin-bottom:12px}
 .sec{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;margin:24px 0 12px}
@@ -134,16 +136,16 @@ th{color:var(--mut);font-weight:500}
 .hxi.in{background:#1f8a5b26}
 .hxb{flex:1;min-width:0}.hxb b{display:block;overflow-wrap:anywhere}.hxb small{color:var(--mut)}
 .hxa{font-weight:700;white-space:nowrap}.hxa.in{color:var(--ok)}
-.mcard{position:relative;background:linear-gradient(135deg,#052e26,#1a8a70);color:#fff;border-radius:18px;padding:22px;margin-bottom:18px;border:1px solid #d4af3799;overflow:hidden}
+.mcard{position:relative;background:linear-gradient(135deg,#050c2e,#1a308a);color:#fff;border-radius:18px;padding:22px;margin-bottom:18px;border:1px solid #d4af3799;overflow:hidden}
 .mcard:after{content:'';position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#f2d47255,transparent 70%)}
 .mcard:before{content:'';position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,#ffffff2e,transparent);transform:skewX(-20deg);animation:sheen 1.6s .5s 1 both;z-index:2}
 .mtop{display:flex;justify-content:space-between;align-items:center;color:var(--gold2);position:relative;z-index:1}
 .mname{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin-top:20px;position:relative;z-index:1}
-.msub{color:#d3f2e8;font-size:14px;position:relative;z-index:1}
+.msub{color:#d3dcf2;font-size:14px;position:relative;z-index:1}
 .mbal{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:44px;color:var(--gold2);margin-top:14px;line-height:1;position:relative;z-index:1}
-.mbal small{display:block;font-family:'DM Sans',sans-serif;font-weight:400;font-size:13px;color:#d3f2e8;margin-top:6px}
+.mbal small{display:block;font-family:'DM Sans',sans-serif;font-weight:400;font-size:13px;color:#d3dcf2;margin-top:6px}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
-.tile{background:linear-gradient(145deg,var(--card),var(--ivory));border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center;color:var(--ink);box-shadow:0 4px 14px #052e2614;transition:transform .15s,border-color .15s}
+.tile{background:linear-gradient(145deg,var(--card),var(--ivory));border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center;color:var(--ink);box-shadow:0 4px 14px #050c2e14;transition:transform .15s,border-color .15s}
 .tile:hover{transform:translateY(-2px);border-color:var(--gold)}
 .tile i{display:block;font-style:normal;font-size:34px;margin-bottom:6px}
 .tile b{display:block;font-size:15px}
@@ -151,7 +153,7 @@ th{color:var(--mut);font-weight:500}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold2);padding:12px 22px;border-radius:30px;border:1px solid var(--gold);z-index:60;max-width:90vw;text-align:center}
 .menu{display:none}
 #bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:1px solid #d4af3766;z-index:6;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
-.bt{background:none;border:0;color:#d3f2e8;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 4px;flex:1}
+.bt{background:none;border:0;color:#d3dcf2;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 4px;flex:1}
 .bt i{font-style:normal;font-size:22px;line-height:1}
 .bt.act{color:var(--gold2)}
 .bt.act i{transform:scale(1.15)}
@@ -226,15 +228,15 @@ body:not(.cust) #tbtn{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 }
 
 /* ===== VIP motion ===== */
-body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 400px at 85% -5%,#d4af3722,transparent 70%),radial-gradient(520px 380px at -5% 105%,#14b88a26,transparent 70%);animation:aur 14s ease-in-out infinite alternate}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 400px at 85% -5%,#d4af3722,transparent 70%),radial-gradient(520px 380px at -5% 105%,#143db826,transparent 70%);animation:aur 14s ease-in-out infinite alternate}
 @keyframes aur{to{transform:translate3d(-2%,2%,0) scale(1.07)}}
-aside{background:linear-gradient(180deg,#052e26,#0a4a3c)}
+aside{background:linear-gradient(180deg,#050c2e,#0a164a)}
 #view>*{animation:fadeUp .5s both}
 #view>*:nth-child(2){animation-delay:.06s}#view>*:nth-child(3){animation-delay:.12s}#view>*:nth-child(4){animation-delay:.18s}#view>*:nth-child(5){animation-delay:.24s}#view>*:nth-child(n+6){animation-delay:.3s}
 .grid>*{animation:fadeUp .55s both}.grid>*:nth-child(2){animation-delay:.08s}.grid>*:nth-child(3){animation-delay:.16s}.grid>*:nth-child(4){animation-delay:.24s}
 .card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #d4af3726}
 .stat{position:relative;overflow:hidden}.stat:after{content:'';position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff22,transparent);transform:skewX(-20deg);animation:sheen 5s 1s infinite}
-.mcard{background:linear-gradient(135deg,#052e26,#11705c 55%,#052e26);background-size:220% 220%;animation:grad 12s ease infinite}
+.mcard{background:linear-gradient(135deg,#050c2e,#112270 55%,#050c2e);background-size:220% 220%;animation:grad 12s ease infinite}
 @keyframes grad{50%{background-position:100% 100%}}
 .newtag{animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #e0492f99}70%{box-shadow:0 0 0 9px #e0492f00}100%{box-shadow:0 0 0 0 #e0492f00}}
@@ -341,6 +343,204 @@ input,select,textarea{font-size:16px}
 .cardt td.w{display:block;text-align:left}.cardt td.w:before{display:block;margin-bottom:2px}
 .cardt .btn.sm{padding:7px 14px}
 .perms{flex-direction:column;gap:10px}
+
+/* ===== VIP EMERALD THEME ===== */
+:root{--navy:#030b2b;--navy2:#0b1e5f;--em:#1042b9;--em2:#3469d3;--gold:#d4af37;--gold2:#f6df8a;--bg:#e8eff8;--ivory:#d9e4f2;--line:#bdcfe5;--ok:#0f9b64}
+@media(prefers-color-scheme:dark){:root{--bg:#020713;--card:#080f24;--ink:#e8f0ff;--mut:#9faed0;--line:#1b284a;--ivory:#0e1935}}
+body{background:radial-gradient(900px 520px at 100% -10%,#1042b926,transparent 60%),radial-gradient(700px 500px at -10% 110%,#d4af3718,transparent 60%),var(--bg)}
+aside{background:linear-gradient(185deg,#02081f,#061147 55%,#0b1e6b);border-right:1px solid #d4af3766}
+.brand b{background:linear-gradient(100deg,#fff7d6,#f2d472);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav.act{background:linear-gradient(90deg,#d4af3738,#1042b922);box-shadow:inset 3px 0 var(--gold),0 0 18px #d4af3722}
+.card{border-color:#1042b92e;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 94%,#1042b9))}
+.card>h3:first-child:after{content:'';display:block;width:34px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--em));margin-top:6px}
+.btn{background:linear-gradient(135deg,#1245b2,#0a236d);color:#fff;box-shadow:0 5px 16px #0a226d55,inset 0 0 0 1px #f6df8a88}
+.btn:hover{box-shadow:0 8px 22px #0a226d77,inset 0 0 0 1px #f6df8acc}
+.btn.ghost{background:transparent;box-shadow:none;border:1px solid var(--gold);color:var(--ink)}
+.btn.red{background:var(--bad);box-shadow:0 5px 16px #b3362f44}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.stat{background:linear-gradient(145deg,#030c35,#0c206a)}
+.top h2{background:linear-gradient(100deg,var(--ink) 35%,#0f399d);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bnav{background:linear-gradient(180deg,#050f3b,#030b2b);border-color:#d4af3777;box-shadow:0 -8px 30px #03092255}
+.bt.act{color:var(--gold2);text-shadow:0 0 14px #f6df8a88}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.vip{box-shadow:0 0 14px #d4af3755}
+.lbox{border-color:#f6df8a77;box-shadow:0 20px 60px #0008}
+/* ===== My Account (VIP) ===== */
+.vcard{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:20px 22px;color:#fff;margin-bottom:16px;border:1px solid #f6df8aaa;box-shadow:0 16px 42px #03092266,inset 0 1px 0 #ffffff40}
+.vcard:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 88% 0,#ffffff33,transparent 46%),repeating-linear-gradient(135deg,#ffffff0a 0 2px,transparent 2px 14px)}
+.vcard:after{content:'';position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,#ffffff33,transparent);transform:skewX(-20deg);animation:sheen 4.5s 1s infinite;pointer-events:none}
+.vcard.t-em{background:linear-gradient(135deg,#030b2b,#0f308f 62%,#0a1c5a)}
+.vcard.t-gold{background:linear-gradient(135deg,#2a2104,#9a7a12 55%,#d9b63f)}
+.vcard.t-dia{background:linear-gradient(135deg,#0d031f,#220c77 52%,#4f62cf)}
+.vtop,.vmid,.vwho{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vtier{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a2100;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:700}
+.vmid{margin-top:14px}
+.vchip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#f6df8a,#b8921f);position:relative;box-shadow:inset 0 0 0 1px #0004}
+.vchip:after{content:'';position:absolute;inset:6px 8px;border:1px solid #0000004d;border-radius:3px}
+.vnum{letter-spacing:.22em;font-size:13px;margin-top:12px;opacity:.9;font-variant-numeric:tabular-nums}
+.vwho{justify-content:flex-start;margin-top:12px}
+.vav{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:26px;background:#ffffff22;flex:none}
+.vname{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;line-height:1.05}
+.vwho small{color:#ffffffcc;font-size:12px;word-break:break-all}
+.vcard .mbal{color:#fff;font-size:38px;margin-top:14px;text-shadow:0 2px 12px #0006}
+.vcard .mbal small{color:#ffffffcc}
+.vchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vchips span{background:#00000033;border:1px solid #ffffff44;border-radius:20px;padding:3px 11px;font-size:12px}
+.vchips .vblk{background:var(--bad);border-color:#ffffff88;font-weight:700;animation:alertp 1.8s infinite}
+.blkb{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#b3362f22,#b3362f0d);border:1px solid #b3362f66;border-left:4px solid var(--bad);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.blkb i{font-style:normal;font-size:26px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.qa button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 4px;color:var(--ink);font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:6px;align-items:center;transition:transform .15s,border-color .15s}
+.qa button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold)}
+.qa button i{font-style:normal;font-size:22px;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#1042b933,#d4af3733)}
+.qa button:disabled{opacity:.45}
+.grp{margin:18px 4px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.trow{display:flex;gap:16px;align-items:center}
+.ring{width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--em) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none;box-shadow:0 0 24px #1042b933}
+.ring b{width:68px;height:68px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:26px}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cl:last-child{border-bottom:0}
+.tile{background:linear-gradient(145deg,var(--card),var(--ivory))}
+.tile i{width:54px;height:54px;margin:0 auto 8px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#1042b933,#d4af3733);font-size:28px}
+.lbox .btn.ghost{color:#fff}
+
+/* ===== RESPONSIVE: phone / tablet / laptop ===== */
+html{scroll-behavior:smooth}
+::selection{background:#d4af3755}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--em) 55%,transparent) transparent}
+.macc{display:block}
+@media(max-width:360px){
+ .qa{gap:6px}.qa button{font-size:11px;padding:10px 2px}.qa button i{width:38px;height:38px;font-size:20px}
+ .vcard{padding:16px}.vcard .mbal{font-size:32px}.vname{font-size:24px}.ring{width:76px;height:76px}.ring b{width:58px;height:58px;font-size:22px}
+}
+/* ---- tablet ---- */
+@media(min-width:700px) and (max-width:1023px){
+ main,body.cust main{max-width:860px;padding-left:24px;padding-right:24px}
+ .top{margin:0 -24px 14px;padding-left:24px;padding-right:24px}
+ .top h2{font-size:30px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+ .grid.mini{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+ .kv{grid-template-columns:repeat(3,1fr)}
+ .tiles{grid-template-columns:repeat(3,1fr)}
+ #bnav,body.cust #bnav,body.stf #bnav{width:min(720px,100%)}
+ .macc{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+}
+@media(min-width:900px){
+ .row{grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+ /* tables go back to real tables */
+ .cardt{display:table;width:100%}.cardt tbody{display:table-row-group}
+ .cardt .thr{display:table-row}
+ .cardt tr{display:table-row;background:none;border:0;border-radius:0;padding:0;margin:0}
+ .cardt td{display:table-cell;border:0;border-bottom:1px solid var(--line);padding:11px 10px;white-space:nowrap;text-align:left;min-width:0}
+ .cardt td:before,.cardt td:first-child:before,.cardt td[data-l=""]:before{display:none!important}
+ .cardt td:first-child{font-weight:inherit;font-size:inherit;border-bottom:1px solid var(--line);margin:0;padding-bottom:11px}
+ .cardt td[data-l=""]{display:table-cell;white-space:normal;min-width:230px;padding-top:11px}
+ .cardt td:empty,.cardt td[data-l=""]:not(:has(*)){display:table-cell}
+ .cardt td.w{display:table-cell;white-space:normal;min-width:160px}
+ .cardt tr:not(.thr):hover td{background:color-mix(in srgb,var(--em) 8%,transparent)}
+ .cardt .btn.sm{padding:6px 12px}
+ th{padding:12px 10px}
+}
+/* ---- laptop / desktop ---- */
+@media(min-width:1024px){
+ :root{--pad:clamp(28px,3vw,52px)}
+ #app,body.cust #app,body.stf #app{grid-template-columns:276px minmax(0,1fr)}
+ aside,body.cust aside,body.stf aside{position:sticky;top:0;left:auto;transform:none!important;width:auto;max-width:none;box-shadow:none;display:flex!important;z-index:2;padding:26px 16px}
+ aside .brand{padding-bottom:20px;margin-bottom:14px}
+ .nav{padding:12px 14px;font-size:15px;border-radius:11px}
+ main,body.cust main{max-width:1280px;margin:0 auto;padding:0 var(--pad) 70px}
+ body.cust main{max-width:1060px}
+ body.stf main{max-width:1400px}
+ .top{margin:0 calc(var(--pad)*-1) 22px;padding:24px var(--pad) 14px}
+ .top h2{font-size:38px}
+ .menu,body.cust .menu{display:none!important}
+ body.stf #bnav,body.cust #bnav,#bnav{display:none}
+ body.dopen:after{display:none}
+ #tbtn,body:not(.cust) #tbtn{bottom:24px;right:28px}
+ .toast{bottom:32px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+ .grid.mini{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+ .kv{grid-template-columns:repeat(3,1fr)}
+ .row{gap:24px}
+ .card{padding:24px;border-radius:18px}
+ .card h3{font-size:26px}
+ .stat b{font-size:34px}
+ .perms{flex-direction:row;gap:10px 24px}
+ .tiles{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+ .qa{gap:12px}.qa button{padding:16px 6px;font-size:13px}
+ .macc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+ .macl{position:sticky;top:104px}
+ .vcard{padding:26px 28px}.vcard .mbal{font-size:44px}.vname{font-size:32px}
+ .sh{max-width:520px}
+ /* login */
+ #login{grid-template-columns:1.15fr 1fr;grid-template-rows:none}
+ .scene{min-height:100dvh;padding:56px}
+ .scene .sl{width:84px;height:84px}
+ .scene h1{font-size:clamp(54px,5vw,78px)}
+ .scene p{font-size:17px;max-width:430px}
+ .moon{width:72px;height:72px}
+ .panel{align-items:center;padding:48px}
+ .lbox{max-width:430px;padding:38px 34px}
+}
+@media(min-width:1600px){body.stf main{max-width:1520px}.grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+
+/* ===== BLUE THEME v2: phone-first + laptop polish ===== */
+:root{--b1:#061552;--b2:#0f3aa8;--b3:#2f6bff;--b4:#6ea0ff;--bg:#eaf0fb;--ivory:#dde8fb;--line:#c4d4ee;--em:#1d4ed8;--em2:#3b82f6;--shadow:0 8px 24px rgba(10,35,120,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#030a1f;--card:#0a1433;--ivory:#101c44;--line:#1d2d5e;--shadow:0 8px 24px rgba(0,0,0,.45)}}
+html{-webkit-tap-highlight-color:transparent}
+button,a,.tile,.nav,.bt{touch-action:manipulation}
+body{background:radial-gradient(900px 520px at 100% -10%,rgba(47,107,255,.16),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(110,160,255,.14),transparent 60%),var(--bg)}
+body:before{background:radial-gradient(600px 400px at 85% -5%,rgba(47,107,255,.14),transparent 70%),radial-gradient(520px 380px at -5% 105%,rgba(110,160,255,.12),transparent 70%)}
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--b3) 18%,transparent);box-shadow:var(--shadow);border-radius:16px}
+.card>h3:first-child:after{background:linear-gradient(90deg,var(--b3),var(--gold))}
+.stat{background:radial-gradient(120% 140% at 100% 0,rgba(110,160,255,.38),transparent 55%),linear-gradient(145deg,#061552,#1240b8);border-color:rgba(110,160,255,.35);box-shadow:0 10px 26px rgba(15,58,168,.28)}
+.stat b{color:#fff}.stat span{color:#c9d9ff}
+.mcard,.vcard.t-em{background:linear-gradient(135deg,#061552,#1240b8 62%,#0b2a8f)}
+.tag{background:rgba(47,107,255,.12);color:var(--b3);border-color:rgba(47,107,255,.35)}
+.btn{background:linear-gradient(135deg,var(--b3),var(--b2));color:#fff;box-shadow:0 6px 18px rgba(15,58,168,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--b3);box-shadow:none}
+aside .btn.ghost,.lbox .btn.ghost{color:#fff}
+.btn.red{background:var(--bad);color:#fff;box-shadow:0 5px 16px rgba(179,54,47,.35)}
+.seg button.on{background:linear-gradient(135deg,var(--b3),var(--b2));color:#fff;box-shadow:0 4px 12px rgba(15,58,168,.3)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--b3);box-shadow:0 0 0 3px rgba(47,107,255,.25)}
+th{background:color-mix(in srgb,var(--b3) 8%,transparent)}
+aside{background:radial-gradient(120% 60% at 0 0,rgba(47,107,255,.35),transparent 60%),linear-gradient(185deg,#040d33,#071a66 60%,#0c2a94)}
+.nav.act{background:linear-gradient(90deg,rgba(110,160,255,.28),rgba(47,107,255,.10));color:#fff;box-shadow:inset 3px 0 var(--gold2)}
+.toast{background:linear-gradient(135deg,#061552,#0f3aa8);color:#fff;border-color:rgba(110,160,255,.5)}
+.tile i,.qa button i,.hxi{background:linear-gradient(135deg,rgba(47,107,255,.22),rgba(110,160,255,.12))}
+.scene{background:radial-gradient(80% 60% at 70% 10%,rgba(47,107,255,.45),transparent 60%),linear-gradient(180deg,#02061a,#0a1f7a 70%,#1740b8)}
+.panel{background:radial-gradient(circle at 80% 0,#14308f,var(--navy) 60%)}
+.lbox{background:rgba(255,255,255,.07);border-color:rgba(110,160,255,.4)}
+
+/* ---- phone & tablet ---- */
+@media(max-width:1023px){
+ body:before{animation:none}
+ .stat:before{display:none}
+ .top{background:linear-gradient(135deg,#061552,#0f3aa8 70%,#1d4ed8);border-radius:0 0 22px 22px;box-shadow:0 8px 22px rgba(6,21,82,.28);-webkit-backdrop-filter:none;backdrop-filter:none;margin-bottom:16px}
+ .top h2{background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:24px}
+ .back,.menu{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff}
+ #bnav,body.cust #bnav,body.stf #bnav{width:min(540px,calc(100% - 20px));bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:24px;background:rgba(5,16,66,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(110,160,255,.3);box-shadow:0 14px 34px rgba(3,10,40,.45)}
+ .bt{border-radius:18px;min-height:54px;color:#b9cbf5;transition:background .2s,color .2s}
+ .bt.act{background:rgba(110,160,255,.2);color:#fff;text-shadow:none}
+ main,body.cust main{padding-bottom:130px}
+ #tbtn,body:not(.cust) #tbtn{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ #tmode{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .sh{border-radius:22px 22px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---- laptop / desktop ---- */
+@media(min-width:1024px){
+ .top{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+ .top h2{background:linear-gradient(100deg,var(--ink) 40%,var(--b3));-webkit-background-clip:text;background-clip:text;color:transparent}
+ .stat{padding:22px 24px}.stat b{font-size:36px}
+ .card{border-radius:18px}
+ .card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(15,58,168,.16)}
+ .cardt tr:not(.thr):hover td{background:rgba(47,107,255,.07)}
+ .nav{padding:13px 16px}
+ aside{box-shadow:6px 0 30px rgba(3,10,40,.25)}
+}
+@media(min-width:1440px){main,body.cust main{padding-left:64px;padding-right:64px}}
 </style>
 </head>
 <body>
@@ -372,11 +572,11 @@ input,select,textarea{font-size:16px}
       <label for="lem">📧 Email</label><input id="lem" type="email" autocomplete="email" placeholder="you@gmail.com">
       <button class="btn full" type="button" id="osend">&#128232; Send OTP</button>
       <div id="obox" class="hide">
-        <label for="lotp">🔢 Enter OTP</label><input id="lotp" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="one-time-code" placeholder="6-digit code">
+        <label for="lotp">🔢 Enter OTP</label><input id="lotp" inputmode="numeric" maxlength="10" autocomplete="one-time-code" placeholder="OTP from your email">
         <button class="btn full" type="button" id="overify">&#9989; Verify &amp; sign in</button>
         <div class="lrow"><button class="lnk" type="button" id="oresend">🔄 Resend OTP</button><button class="lnk" type="button" id="ochange">✏️ Change email</button></div>
       </div>
-      <p class="fine">Sign in with Google or with a 6-digit code sent to your email. Your member profile is created automatically.</p>
+      <p class="fine">Sign in with Google or with an OTP sent to your email. Your member profile is created automatically.</p>
     </form>
   </div>
 </section>
@@ -413,19 +613,10 @@ const DEF={admin:Object.keys(PERMS),creator:['members','approve','tickets','repo
 const TITLES={mail:'📧 Change Gmail',dash:'\u{1F4CA} Dashboard',apps:'\u{1F4DD} Loan Requests',aloans:'\u{1F4BC} Active Loans',wd:'\u{1F4B8} Withdrawals',mem:'\u{1F465} Members',tix:'\u{1F3A7} Help Desk',team:'\u{1F6E1}\uFE0F Team & Access',notice:'\u{1F4E2} Notices',rep:'\u{1F4C8} Reports',cpay:'🧾 Customer Payments',contact:'\u{1F4DE} Contact & Services',set:'\u2699\uFE0F Settings',home:'\u{1F3E0} Home',dep:'\u{1F4B0} Deposit',loans:'\u{1F3E6} Loans',more:'\u{1F464} My Account',pay:'\u{1F4B3} Payments'};
 const today=()=>new Date().toLocaleDateString('en-IN');
 const dAgo=n=>new Date(Date.now()-n*864e5).toLocaleDateString('en-IN');
-const D0={name:'Society',mult:3,minDep:100,minLoan:1000,maxLoans:2,intEarned:452,phone:'+91 98765 43210',mail:'help@society.com',addr:'Main Market, Lucknow',
+const D0={name:'Society',mult:3,minDep:100,minLoan:1000,maxLoans:2,intEarned:0,phone:'+91 98765 43210',mail:'help@society.com',addr:'Main Market, Lucknow',
 prods:[{n:'Personal Loan',r:12,max:36},{n:'Education Loan',r:10,max:48},{n:'Medical Loan',r:10,max:24},{n:'Business Loan',r:14,max:60},{n:'Emergency Loan',r:12,max:12}],
-users:[{n:'Main Admin',e:'societygroup574@gmail.com',r:'admin',p:DEF.admin},{n:'Ramesh (Secretary)',e:'secretary@gmail.com',r:'secretary',p:DEF.secretary}],
-members:[{id:1,no:1,n:'Anita Verma',e:'anita@gmail.com',ph:'9811111111',dep:24000,kyc:'verified',nom:'',new:false,upi:'anita@upi'},
- {id:2,no:2,n:'Rajesh Yadav',e:'rajesh@gmail.com',ph:'9822222222',dep:15500,kyc:'verified',nom:'',new:false,upi:'rajesh@upi'},
- {id:3,no:3,n:'Priya Singh',e:'priya@gmail.com',ph:'9833333333',dep:0,kyc:'submitted',nom:'',new:true}],
-loans:[{id:1,e:'anita@gmail.com',m:'Anita Verma',prod:'Education Loan',amt:20000,mo:10,rate:10,why:"Daughter's education",g:'Suresh Verma',st:'p',paid:0,paidTot:0,intPaid:0,ts:Date.now(),d:today()},
- {id:2,e:'rajesh@gmail.com',m:'Rajesh Yadav',prod:'Personal Loan',amt:10000,mo:12,rate:12,why:'Shop repair',g:'Mohan Yadav',st:'a',paid:3,paidTot:2665,intPaid:276,ts:Date.now()-100*864e5,d:dAgo(102)},
- {id:3,e:'anita@gmail.com',m:'Anita Verma',prod:'Emergency Loan',amt:5000,mo:6,rate:12,why:'Hospital bill',g:'Suresh Verma',st:'c',paid:6,paidTot:5176,intPaid:176,ts:Date.now()-250*864e5,d:dAgo(252),closedOn:dAgo(70)}],
-tx:[{e:'anita@gmail.com',t:'Savings',amt:24000,d:today()},{e:'rajesh@gmail.com',t:'Savings',amt:15500,d:today()}],
-wd:[],tix:[{id:1,e:'rajesh@gmail.com',m:'Rajesh Yadav',sub:'Update my phone number',msg:'Please change my number to 9899999999.',st:'o',rep:'',d:today()}],log:[],
-notices:[{id:Date.now(),t:'Annual meeting',b:'All members are invited to the office this Sunday at 11 AM.',d:today()}],
-pay:{collect:true,gateway:'demo',mode:'test',keyId:'',backend:'',banks:[],methods:[{id:'upi',n:'UPI',on:true},{id:'card',n:'Debit / Credit card',on:true},{id:'nb',n:'Net banking',on:true},{id:'wallet',n:'Wallets',on:false}],log:[]}};
+users:[],members:[],loans:[],tx:[],wd:[],tix:[],log:[],notices:[],
+removed:[],pay:{collect:true,gateway:'razorpay',mode:'test',keyId:'',backend:'',banks:[],methods:[{id:'upi',n:'UPI',on:true},{id:'card',n:'Debit / Credit card',on:true},{id:'nb',n:'Net banking',on:true},{id:'wallet',n:'Wallets',on:false}],log:[]}};
 const D1=JSON.parse(JSON.stringify(D0));['members','loans','tx','wd','tix','log','notices','users','priv'].forEach(k=>D1[k]=[]);D1.pay.log=[];D1.intEarned=0;
 let S=D1;try{S.locks=JSON.parse(localStorage.getItem('soc_locks')||'{}')}catch(e){S.locks={}}
 /* ===== SUPABASE: login + database sync ===== */
@@ -437,7 +628,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:sstore}});
 const AUTH={staff:0,ready:0},snap={};let entering=0,sq=Promise.resolve();
 /* table, getter, setter, flags: a=append-only, d=deletable, n=newest first */
-const COL=[['members',()=>S.members,a=>S.members=a,''],['loans',()=>S.loans,a=>S.loans=a,''],['tx',()=>S.tx,a=>S.tx=a,'an'],['withdrawals',()=>S.wd,a=>S.wd=a,'n'],['tickets',()=>S.tix,a=>S.tix=a,'n'],['notices',()=>S.notices,a=>S.notices=a,'dn'],['activity_log',()=>S.log,a=>S.log=a,'an'],['team',()=>S.users,a=>S.users=a,'d'],['pay_log',()=>S.pay.log,a=>S.pay.log=a,'an'],['bank_accounts',()=>S.pay.banks,a=>S.pay.banks=a,'d'],['member_private',()=>PV(),a=>S.priv=a,'']];
+const COL=[['members',()=>S.members,a=>S.members=a,'d'],['loans',()=>S.loans,a=>S.loans=a,''],['tx',()=>S.tx,a=>S.tx=a,'an'],['withdrawals',()=>S.wd,a=>S.wd=a,'n'],['tickets',()=>S.tix,a=>S.tix=a,'n'],['notices',()=>S.notices,a=>S.notices=a,'dn'],['activity_log',()=>S.log,a=>S.log=a,'an'],['team',()=>S.users,a=>S.users=a,'d'],['pay_log',()=>S.pay.log,a=>S.pay.log=a,'an'],['bank_accounts',()=>S.pay.banks,a=>S.pay.banks=a,'d'],['member_private',()=>PV(),a=>S.priv=a,'d']];
 const rid=(t,x)=>x._id||(x._id=t==='team'?x.e.toLowerCase():x.id!=null?String(x.id):crypto.randomUUID());
 const setObj=()=>{const {members,loans,tx,wd,tix,log,notices,users,priv,locks,intEarned,fundVal,testOn,testMoney,pay,...r}=S;const {log:_l,banks:_b,...p}=pay;return Object.assign(r,{pay:p})};
 async function loadAll(){const g=await sb.from('settings').select('data').eq('id',1).maybeSingle();if(g.error)throw g.error;
@@ -456,10 +647,10 @@ async function syncUp(){for(const [t,get,,fl] of COL){const old=snap[t]||{},cur=
 const save=()=>{try{localStorage.setItem('soc_locks',JSON.stringify(S.locks))}catch(e){}if(AUTH.ready)sq=sq.then(syncUp).catch(x=>toast('Save failed: '+(x.message||x)))};
 async function enter(email){if(entering)return;entering=1;const e=email.toLowerCase();
  try{await loadAll();const u=S.users.find(x=>x.e.toLowerCase()===e);let fresh=false;
-  if(u){AUTH.staff=1;me=u;S.intEarned=S.loans.reduce((a,l)=>a+(l.intPaid||0),0)}
-  else{let m=S.members.find(x=>x.e.toLowerCase()===e);
+  if(u){AUTH.staff=1;me=u;REAL_ADMIN=u.r==='admin';S.intEarned=S.loans.reduce((a,l)=>a+(l.intPaid||0),0)}
+  else{let m=S.members.find(x=>x.e.toLowerCase()===e);if(!m&&(S.removed||[]).includes(e)){entering=0;AUTH.ready=0;document.body.classList.remove('rest');try{await sb.auth.signOut({scope:'local'})}catch(_){}$('#login').classList.remove('hide');$('#lerr').textContent='This account was removed by the admin. Please contact the society.';return}
    if(!m){fresh=true;const n=await sb.rpc('next_member_no');m={id:Date.now(),no:n.data||1,n:nameFrom(e),e,ph:'',dep:0,kyc:'none',nom:'',new:true};S.members.push(m);logA('New member signed in: '+m.n,'System');await syncUp()}
-   me=asMem(m);const f=await sb.rpc('society_fund');S.fundVal=f.data||0}
+   me=asMem(m);REAL_ADMIN=false;const f=await sb.rpc('society_fund');S.fundVal=f.data||0}
   setName();gate(()=>{document.body.classList.remove('rest');$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#whoMail').textContent=email;buildNav();if(fresh)toast('Welcome! Your new member account is ready.')})
  }catch(x){document.body.classList.remove('rest');entering=0;AUTH.ready=0;$('#lerr').textContent='Could not load data: '+(x.message||x)}}
 let cpF='all',cpQ='';let me=null,cur='',hist=[],loanTab='my',acSub='',pre={},phF='all',phN=40;
@@ -478,6 +669,13 @@ const canDet=()=>!!me&&me.r!=='member'&&can('mdetail');
 const myP=c=>{let v=PV().find(x=>x.e===me.e);if(!v&&c){v={id:myM().id,e:me.e};PV().push(v)}return v||null};
 const post=u=>(u&&u.t)||ROLES[u&&u.r]||(u&&u.r)||'';
 const isAdm=()=>!!me&&me.r==='admin';
+let memQ='',memF='all',REAL_ADMIN=false;
+const isBlk=m=>!!(m&&m.blocked);
+const meBlocked=()=>!!me&&me.r==='member'&&isBlk(myM());
+const blkMsg='Your account is blocked by the admin. Loans and withdrawals are switched off. Please contact the society.';
+const needAdm=()=>isAdm()||(toast('Only the Main Admin can do this'),false);
+const shOpen=h=>{const sh=$('#sheet');sh.innerHTML=h;sh.classList.remove('hide');return sh};
+const shClose=()=>$('#sheet').classList.add('hide');
 const cleanPh=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d[0]==='0')d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:''};
 const PHERR='Phone number is required. Enter a valid 10-digit mobile number.';
 const kRead=()=>{const aad=val('kad').replace(/\D/g,''),pin=val('kap').replace(/\D/g,'');if(aad&&aad.length!==12){toast('Aadhaar number must be 12 digits');return null}if(val('kap')&&pin.length!==6){toast('PIN code must be 6 digits');return null}return{aad,pin,addr:val('kaa'),city:val('kac')}};
@@ -505,8 +703,8 @@ const tot=()=>S.members.reduce((a,x)=>a+x.dep,0);
 const tm=()=>S.testOn?(+S.testMoney||0):0;
 const fund=()=>me&&me.r==='member'?(S.fundVal||0)+tm():Math.max(0,Math.round(tot()+S.intEarned-outTot()))+tm();
 const overdue=l=>l.st==='a'&&payState(l)==='sent'&&addM(l.ts,l.paid+1)<new Date();
-const lim=()=>Math.max(0,Math.round(myM().dep*S.mult-outAll(me.e)));
-const wdMax=m=>Math.max(0,m.dep-Math.ceil(outAll(m.e)/S.mult)-S.wd.filter(w=>w.e===m.e&&w.st==='p').reduce((a,w)=>a+w.amt,0));
+const lim=()=>isBlk(myM())?0:Math.max(0,Math.round(myM().dep*S.mult-outAll(me.e)));
+const wdMax=m=>isBlk(m)?0:Math.max(0,m.dep-Math.ceil(outAll(m.e)/S.mult)-S.wd.filter(w=>w.e===m.e&&w.st==='p').reduce((a,w)=>a+w.amt,0));
 const addTx=(e,t,amt,x)=>S.tx.unshift(Object.assign({e,t,amt,d:today(),ts:Date.now()},x&&x.m?{m:x.m,r:x.r||''}:{}));
 const logA=()=>{};/* activity log removed */
 const chk=m=>{if(m.new&&m.dep>0)m.new=false};
@@ -527,17 +725,17 @@ const c=$('#city');for(let i=0;i<9;i++){const b=document.createElement('div');b.
 /* ---- login ---- */
 const nameFrom=e=>e.split('@')[0].split(/[._\-0-9]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')||'New Member';
 function askLogout(){const sh=$('#sheet');sh.innerHTML=`<div class="sh"><h3>🚪 Log out?</h3><p class="hint">${S.testOn?'🧪 Test mode is ON. All test changes will be thrown away. ':''}Do you really want to log out? You will need to sign in again.</p><button class="btn red full" id="lgy">🚪 Yes, log out</button><button class="btn ghost full" id="lgn" style="margin-top:10px">✖️ Cancel</button></div>`;sh.classList.remove('hide');$('#lgn').onclick=()=>sh.classList.add('hide');$('#lgy').onclick=()=>{sh.classList.add('hide');logout()}}
-function logout(){sb.auth.signOut({scope:'local'});S.testOn=false;AUTH.was=0;tmUI();document.body.classList.remove('rest');$('#tbtn').classList.add('hide');me=null;AUTH.staff=0;AUTH.ready=0;entering=0;setName();document.body.classList.remove('cust');$('#app').classList.add('hide');$('#login').classList.remove('hide');side.classList.remove('open')}
+function logout(){REAL_ADMIN=false;sb.auth.signOut({scope:'local'});S.testOn=false;AUTH.was=0;tmUI();document.body.classList.remove('rest');$('#tbtn').classList.add('hide');me=null;AUTH.staff=0;AUTH.ready=0;entering=0;setName();document.body.classList.remove('cust');$('#app').classList.add('hide');$('#login').classList.remove('hide');side.classList.remove('open')}
 
 /* ---- navigation ---- */
 const curKey=()=>me.r==='member'?'m'+S.members.findIndex(x=>x.id===me.mid):'u'+S.users.indexOf(me);
-function brand(){setName();if(me){$('#tbtn').textContent=me.r==='member'?'\u{1F9EA} Admin view':'\u{1F9EA} Customer view'}$('#roleTag').textContent=post(me);const m=me.r==='member';$('#vc').className='btn sm'+(m?'':' ghost');$('#va').className='btn sm'+(m?' ghost':'');const k=curKey();if($('#as').value!==k)$('#as').value=k}
+function brand(){setName();{const ra=REAL_ADMIN;$('#as').classList.toggle('hide',!ra);$('#vc').parentElement.classList.toggle('hide',!ra);$('#tbtn').classList.toggle('hide',!(ra&&me&&me.r==='member'))}if(me){$('#tbtn').textContent=me.r==='member'?'\u{1F9EA} Admin view':'\u{1F9EA} Customer view'}$('#roleTag').textContent=post(me);const m=me.r==='member';$('#vc').className='btn sm'+(m?'':' ghost');$('#va').className='btn sm'+(m?' ghost':'');const k=curKey();if($('#as').value!==k)$('#as').value=k}
 const asOpts=()=>S.users.map((u,i)=>`<option value="u${i}" ${curKey()==='u'+i?'selected':''}>${esc(u.n)} - ${esc(post(u))}</option>`).join('')+S.members.map((m,i)=>`<option value="m${i}" ${curKey()==='m'+i?'selected':''}>${esc(m.n)} - Member</option>`).join('');
-function setAs(v){const i=+v.slice(1);me=v[0]==='u'?S.users[i]:asMem(S.members[i]);buildNav()}
+function setAs(v){if(!REAL_ADMIN)return;const i=+v.slice(1);me=v[0]==='u'?S.users[i]:asMem(S.members[i]);buildNav()}
 $('#as').onchange=ev=>setAs(ev.target.value);
 $('#tbtn').onclick=()=>me.r==='member'?goAdm():goCust();
 $('#view').addEventListener('click',()=>side.classList.remove('open'));
-const goCust=()=>{me=asMem(S.members[0]);buildNav()}, goAdm=()=>{me=S.users[0];buildNav()};
+const goCust=()=>{if(!REAL_ADMIN)return;me=asMem(S.members[0]);buildNav()}, goAdm=()=>{if(!REAL_ADMIN)return;me=S.users[0];buildNav()};
 const goTo=v=>go(v,TITLES[v]);
 
 const SHORT={dash:['📊','Home'],apps:['📝','Requests'],aloans:['💼','Loans'],wd:['💸','Withdraw'],cpay:['🧾','Payments'],mem:['👥','Members']};
@@ -548,7 +746,7 @@ document.addEventListener('click',e=>{if(e.target===document.body&&side.classLis
 function buildNav(){const mem=me.r==='member';document.body.classList.toggle('cust',mem);document.body.classList.toggle('stf',!mem);hist=[];cur='';loanTab='my';tEdit=null;acSub='';let n;
  if(mem)n=[['home','Home','\u{1F3E0}'],['dep','Deposit','\u{1F4B0}'],['loans','Loans','\u{1F3E6}'],['notice','Notices','\u{1F4E2}'],['more','My Account','\u{1F464}']];
  else{const k=['dash'];if(can('approve'))k.push('apps','aloans','wd');if(can('cpay'))k.push('cpay');if(can('members'))k.push('mem');if(can('tickets'))k.push('tix');if(can('roles'))k.push('team');if(can('notices'))k.push('notice');if(can('reports'))k.push('rep');if(can('payments'))k.push('pay');k.push('contact','mail');if(can('settings'))k.push('set');n=k.map(x=>[x,TITLES[x]])}
- $('#nav').innerHTML=mem?'':n.map(x=>`<button class="nav" data-v="${x[0]}"><span>${x[1]}</span><span class="bdg hide" data-b="${x[0]}"></span></button>`).join('');
+ $('#nav').innerHTML=n.map(x=>`<button class="nav" data-v="${x[0]}"><span>${mem?x[2]+' '+x[1]:x[1]}</span><span class="bdg hide" data-b="${x[0]}"></span></button>`).join('');
  $('#bnav').innerHTML=bnavHtml(mem,n);
  document.querySelectorAll('.nav,.bt').forEach(b=>b.onclick=()=>{if(b.dataset.more)return side.classList.toggle('open');acSub='';goTo(b.dataset.v)});
  $('#as').innerHTML=asOpts();go(n[0][0],TITLES[n[0][0]])}
@@ -580,6 +778,7 @@ function actCard(l,full){const rows=sched(l),n=rows[l.paid],od=overdue(l),ob=Mat
 const pendCard=l=>`<div class="card mb"><div class="lh"><div><h3 style="margin:0">\u23F3 ${esc(l.prod)}</h3><small class="hint">${inr(l.amt)} &middot; ${l.rate}% a year &middot; ${l.mo} months</small></div><span class="st p">⏳ Under review</span></div><p class="hint">Applied on ${esc(l.d)}. Expected EMI ${inr(Math.round(emi(l.amt,l.mo,l.rate)))}. The committee usually replies in 1-3 days.</p></div>`;
 const pastCard=l=>`<div class="card mb"><div class="lh"><div><h3 style="margin:0">${l.st==='c'?'\u{1F3C6}':'\u274C'} ${esc(l.prod)}</h3><small class="hint">${inr(l.amt)} &middot; ${l.rate}% a year &middot; ${l.mo} months</small></div>${l.st==='c'?`<span class="st a">${l.early?'Closed early':'Completed'}</span>`:'<span class="st r">Declined</span>'}</div>${l.st==='c'?`<div class="kv" style="margin-top:12px"><div><span>Total paid</span><b>${inr(l.paidTot||0)}</b></div><div><span>Interest paid</span><b>${inr(l.intPaid||0)}</b></div><div><span>Closed on</span><b>${esc(l.closedOn||'-')}</b></div></div>`:`<p class="hint">Applied on ${esc(l.d)}. Reason given: ${esc(l.why||'-')}</p>`}</div>`;
 function elig(){const m=myM(),k=actL(me.e).length,ch=[
+ [!isBlk(m),'Account is active (blocked accounts cannot take loans)'],
  [m.kyc==='verified','KYC verified'+(m.kyc==='verified'?'':' (submit it in My Account)')],
  [lim()>=S.minLoan,'Your loan limit: '+inr(lim())+' ('+S.mult+' times deposits, minus running loans)'],
  [fund()>=S.minLoan,'Society fund available: '+inr(fund())],
@@ -592,7 +791,7 @@ const myLoansView=()=>{const all=S.loans.filter(x=>x.e===me.e),ac=all.filter(l=>
  ${pe.length?`<h3 class="sec">\u23F3 Waiting for approval</h3>${pe.map(pendCard).join('')}`:''}
  <h3 class="sec">\u{1F4DA} Past loans</h3>${pa.map(pastCard).join('')||'<div class="card"><p>Your completed loans will show here.</p></div>'}`};
 const applyView=()=>{const m=myM(),e=elig(),mx=Math.min(lim(),fund());
- return` <div class="card mb"><h3>\u{1F914} Can I get a loan?</h3>${e.ch.map(x=>`<p class="chk">${x[0]?'\u2705':'\u274C'} ${x[1]}</p>`).join('')}<p class="hint">You can request up to <b>${inr(mx)}</b> right now.</p></div>
+ return` ${isBlk(m)?blockBanner():''}<div class="card mb"><h3>\u{1F914} Can I get a loan?</h3>${e.ch.map(x=>`<p class="chk">${x[0]?'\u2705':'\u274C'} ${x[1]}</p>`).join('')}<p class="hint">You can request up to <b>${inr(mx)}</b> right now.</p></div>
   <div class="card mb"><h3>\u{1F4DD} Loan application</h3>
  <label>👤 Name</label><input value="${esc(m.n)}" disabled>
  <label>🏷️ Loan type</label><select id="lp">${S.prods.map((p,i)=>`<option value="${i}">${esc(p.n)} - ${p.r}% a year</option>`).join('')}</select>
@@ -600,13 +799,13 @@ const applyView=()=>{const m=myM(),e=elig(),mx=Math.min(lim(),fund());
  <label>Duration (months) <small id="mx"></small></label><input id="am" type="number" min="1" value="12">
  <label>📝 Reason for loan</label><textarea id="aw" rows="3"></textarea>
  <label>📈 Interest</label><input id="ir" disabled>
- <label>🤝 Guarantor name</label><input id="ag"><button class="btn full" data-act="req">\u{1F680} Submit loan application</button></div>
+ <label>🤝 Guarantor name</label><input id="ag"><button class="btn full" data-act="req" ${isBlk(m)?'disabled':''}>\u{1F680} Submit loan application</button></div>
  <div class="card"><h3>\u{1F9EE} EMI estimate</h3><div id="eo" class="serif" style="font-size:38px;color:var(--gold)"></div><p id="et" style="margin-top:8px"></p><details style="margin-top:10px"><summary>🗓️ Month-by-month preview</summary><div id="pv"></div></details></div>`};
 const loanRows=(a,adm)=>a.map(l=>{const m=S.members.find(x=>x.e===l.e)||{dep:0};return`<tr><td>${av(m)}${esc(l.m)}${l.st==='p'?'<span class="newtag">New</span>':''}</td><td>${esc(l.prod)}</td><td>${inr(l.amt)}</td><td>${l.mo} mo @ ${l.rate}%</td><td>${inr(Math.round(emi(l.amt,l.mo,l.rate)))}</td><td class="w">${esc(l.why||'-')}<br><small style="color:var(--mut)">Guarantor: ${esc(l.g||'-')}</small></td><td>${inr(m.dep)} deposit</td><td>${lst(l)}</td><td>${l.st==='a'&&payState(l)!=='sent'?(can('payments')?`<button class="btn sm" data-act="spay" data-id="${l.id}">💸 Send now</button>`:'<small class="hint">⏳ Waiting for payments team</small>'):''}${l.st==='p'?`<button class="btn sm" data-act="ok" data-id="${l.id}">\u2705 Approve</button> <button class="btn red sm" data-act="no" data-id="${l.id}">\u274C Decline</button>`:''}</td></tr>`}).join('');
 /* ---- payments (Razorpay-ready) ---- */
 let tEdit=null;
-const rzpOn=()=>S.pay.gateway==='razorpay'&&!!S.pay.keyId;
-const payTag=()=>rzpOn()?'Razorpay '+(S.pay.mode==='live'?'LIVE':'TEST')+' mode connected':'Demo mode: no real money moves';
+const rzpOn=()=>!!S.pay.keyId;
+const payTag=()=>rzpOn()?'Razorpay '+(S.pay.mode==='live'?'LIVE':'TEST')+' mode connected':'Razorpay not connected yet';
 const bankP=()=>S.pay.banks.find(b=>b.primary)||S.pay.banks[0];
 const bkTxt=()=>bankP()?bankP().label+' \u2022\u2022\u2022\u2022'+bankP().last4:'Society account';
 const mAcc=m=>m.upi?'UPI '+m.upi:(m.acc?'Bank \u2022\u2022\u2022\u2022'+String(m.acc).slice(-4):'');
@@ -618,11 +817,12 @@ const loadRzp=()=>window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const 
 function sheet(amount,purpose){return new Promise((ok,no)=>{const ms=S.pay.methods.filter(x=>x.on);if(!ms.length)return no(new Error('No payment method is turned on. Please contact the society.'));const sh=$('#sheet');
  sh.innerHTML=`<div class="sh"><h3 style="margin-bottom:4px">\u{1F4B3} Pay ${inr(amount)}</h3><p class="hint" style="margin:0 0 10px">${esc(purpose)}</p>${ms.map((x,i)=>`<label class="mth"><input type="radio" name="pm" value="${i}" ${i?'':'checked'}>${esc(x.n)}</label>`).join('')}<button class="btn full" id="shp">✅ Pay ${inr(amount)}</button><button class="btn ghost full" id="shc">🚫 Cancel</button></div>`;sh.classList.remove('hide');
  $('#shc').onclick=()=>{sh.classList.add('hide');no(new Error('Payment cancelled'))};
- $('#shp').onclick=()=>{const m=ms[+document.querySelector('input[name=pm]:checked').value];$('#shp').textContent='⏳ Processing...';$('#shp').disabled=true;setTimeout(()=>{sh.classList.add('hide');ok({method:m.n,ref:'demo_pay_'+Date.now()})},900)}})}
+ $('#shp').onclick=()=>{const m=ms[+document.querySelector('input[name=pm]:checked').value];$('#shp').textContent='⏳ Processing...';$('#shp').disabled=true;setTimeout(()=>{sh.classList.add('hide');ok({method:m.n,ref:'test_pay_'+Date.now()})},900)}})}
 async function collect(amount,purpose){if(!S.pay.collect)throw new Error('Online payments are switched off. Please pay at the society office.');
- if(!rzpOn()||S.testOn)return sheet(amount,purpose);
+ if(S.testOn)return sheet(amount,purpose);
+ if(!rzpOn())throw new Error('Online payments are not set up yet. Please pay at the society office.');
  const o=await api('create-order',{amount:Math.round(amount*100),purpose});await loadRzp();
- return new Promise((ok,no)=>{new Razorpay({key:S.pay.keyId,amount:o.amount,currency:'INR',order_id:o.id,name:S.name,description:purpose,prefill:{email:me.e},theme:{color:'#14b88a'},handler:async x=>{try{const v=await api('verify',x);v.ok?ok({method:'Razorpay'+(v.method?' '+String(v.method).toUpperCase():''),ref:x.razorpay_payment_id}):no(new Error('Payment could not be verified'))}catch(e){no(e)}},modal:{ondismiss:()=>no(new Error('Payment cancelled'))}}).open()})}
+ return new Promise((ok,no)=>{new Razorpay({key:S.pay.keyId,amount:o.amount,currency:'INR',order_id:o.id,name:S.name,description:purpose,prefill:{email:me.e},theme:{color:'#143db8'},handler:async x=>{try{const v=await api('verify',x);v.ok?ok({method:'Razorpay'+(v.method?' '+String(v.method).toUpperCase():''),ref:x.razorpay_payment_id}):no(new Error('Payment could not be verified'))}catch(e){no(e)}},modal:{ondismiss:()=>no(new Error('Payment cancelled'))}}).open()})}
 const flush=()=>{if(!AUTH.ready)return Promise.resolve();sq=sq.then(syncUp).catch(x=>toast('Save failed: '+(x.message||x)));return sq};
 const addLog=r=>{if(!r||!r.log)return;const e=Object.assign({},r.log,{_id:r.logId});S.pay.log.unshift(e);if(snap.pay_log)snap.pay_log[r.logId]=JSON.stringify(e)};
 const recId=x=>String(x._id||x.id);
@@ -640,7 +840,7 @@ ${kind==='loan'?`<p class="hint" style="background:var(--ivory);padding:10px;bor
 function markSent(kind,x){const m=S.members.find(q=>q.e===x.e)||{},ref=(val('sref')||'manual').slice(0,60);x.pay='sent';x.payRef=ref;x.payOn=today();if(kind==='loan'){x.ts=Date.now();addTx(x.e,'Loan disbursed - '+x.prod,x.amt)}
  logPay({e:x.e,t:'out',purpose:kind==='loan'?'Loan disbursal - '+x.prod:'Withdrawal',who:m.n||x.m,amt:x.amt,method:mAcc(m)||'Manual payment',from:'Paid manually by '+me.n,ref,st:'Sent'});
  logA('Marked '+(kind==='loan'?x.prod+' loan':'withdrawal')+' of '+inr(x.amt)+' as sent to '+(m.n||x.m)+(kind==='loan'?' · EMI started':''));save();$('#sheet').classList.add('hide');if(kind==='loan'){coins(40);toast('🎉 Send done! 🧮 EMI calculation started.')}else toast('✅ Marked as sent');re()}
-function openSend(kind,x){const sh=$('#sheet');sh.innerHTML=sendCard(kind,x);sh.classList.remove('hide');
+function openSend(kind,x){if(isBlk(S.members.find(q=>q.e===x.e)))return toast('🚫 This member is blocked. Unblock first to send money.');const sh=$('#sheet');sh.innerHTML=sendCard(kind,x);sh.classList.remove('hide');
  sh.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyTxt(b.dataset.copy));$('#sclose').onclick=()=>sh.classList.add('hide');
  let armed=0;$('#smark').onclick=function(){if(!armed){armed=1;this.textContent='👆 Tap again to confirm: money sent ✅';return}markSent(kind,x)}}
 /*SEND-END*/
@@ -693,29 +893,62 @@ faq:()=>`<div class="card mb"><h3>\u2753 Common questions</h3>
 contact:()=>V.contact(),
 test:()=>`<div class="card"><h3>\u{1F9EA} Testing controls</h3><div style="display:flex;gap:8px"><button class="btn ghost" style="flex:1" onclick="goCust()">\u{1F64B} Customer view</button><button class="btn" style="flex:1" onclick="goAdm()">\u{1F6E1}\uFE0F Admin view</button></div>
  <label>Society member (testing only)</label><select onchange="setAs(this.value)">${asOpts()}</select></div>`};
+
+/* ===== VIP: member control (block / remove / KYC) + My Account helpers ===== */
+const blockBanner=()=>{const m=myM();return`<div class="blkb"><i>🚫</i><div><b>Account blocked by admin</b><br><small>Loans and withdrawals are switched off.${m.blockReason?' Reason: '+esc(m.blockReason)+'.':''} You can still add deposits and pay EMIs. Please contact the society to unblock.</small></div></div>`};
+const removedCard=()=>{const r=S.removed||[];return r.length?`<div class="card mb"><h3>🗑️ Removed members (${r.length})</h3><p class="hint" style="margin:-6px 0 8px">These Gmail IDs cannot sign in. Tap Restore to let them join again as a new member.</p>${r.map(e=>`<div class="swr"><div><b>${esc(e)}</b></div><button class="btn sm ghost" data-act="mrestore" data-e="${esc(e)}">♻️ Restore</button></div>`).join('')}</div>`:''};
+const memList=()=>{const q=memQ.trim().toLowerCase();return S.members.filter(m=>(memF==='all'||(memF==='blk'&&isBlk(m))||(memF==='kyc'&&m.kyc!=='verified'))&&(!q||(m.n||'').toLowerCase().includes(q)||(m.e||'').toLowerCase().includes(q)||String(m.ph||'').includes(q)))};
+const memRow=m=>{const ur=S.users.find(u=>u.e.toLowerCase()===m.e.toLowerCase()),adm=isAdm(),b=isBlk(m);
+ return`<tr><td>${av(m)}${esc(m.n)}${m.new?'<span class="newtag">New</span>':''}<br><small style="color:var(--mut)">No. ${pad(m.no||0)} &middot; ${esc(m.e)}<br>📞 ${esc(m.ph||'no phone')}</small><br>${b?'<span class="st r">🚫 Blocked</span>'+(m.blockReason?' <small style="color:var(--bad)">'+esc(m.blockReason)+'</small>':''):'<span class="st a">🟢 Active</span>'}</td><td>${inr(m.dep)}</td><td>${kycT(m.kyc)}${m.kyc==='submitted'?`<span class="newtag">New</span>${canDet()?`<br><button class="btn sm" style="margin-top:6px" data-act="kycok" data-id="${m.id}">✅ Verify</button>`:''}`:''}</td><td>${ur?`<span class="vip" style="margin:0">${esc(post(ur))}</span>`:'Member'}${can('roles')&&!(ur&&ur.r==='admin')?`<br><button class="btn sm" style="margin-top:6px" data-act="mrole" data-id="${m.id}">🎖️ ${ur?'Edit role':'Give role'}</button>`:''}</td>${canDet()?`<td><small>Active loans: <b>${actL(m.e).length}</b><br>Owes: <b>${inr(Math.round(outAll(m.e)))}</b><br>${mAcc(m)||'No payout a/c'}</small><br><button class="btn sm" style="margin-top:6px" data-act="mdet" data-id="${m.id}">👁 Full details</button></td>`:''}${adm?`<td><button class="btn sm ghost" data-act="kycfill" data-id="${m.id}">🪪 Fill KYC</button> ${b?`<button class="btn sm" data-act="munblock" data-id="${m.id}">✅ Unblock</button>`:`<button class="btn sm red" data-act="mblock" data-id="${m.id}">🚫 Block</button>`} <button class="btn sm red" data-act="mdel" data-id="${m.id}">🗑️ Remove</button></td>`:''}</tr>`};
+const memTable=()=>{const L=memList();if(!L.length)return'<p class="hint">No members found.</p>';return`<div class="wrap"><table><tr><th>Member</th><th>Deposit</th><th>KYC</th><th>Role</th>${canDet()?'<th>Details</th>':''}${isAdm()?'<th>&nbsp;</th>':''}</tr>${L.map(memRow).join('')}</table></div>`};
+
+const tierOf=m=>m.dep>=50000?{k:'dia',n:'Diamond',lo:50000,hi:0,nx:''}:m.dep>=10000?{k:'gold',n:'Gold',lo:10000,hi:50000,nx:'Diamond'}:{k:'em',n:'Sapphire',lo:0,hi:10000,nx:'Gold'};
+const trustOf=m=>{const L=S.loans.filter(l=>l.e===m.e),od=L.some(overdue),done=L.some(l=>l.st==='c'),hist=L.some(l=>l.st==='a'||l.st==='c'),lockOn=!!(S.locks&&me&&S.locks[me.e.toLowerCase()]);
+ const items=[[!!cleanPh(m.ph),'Phone number added','prof'],[!!mAcc(m),'Payout account added','payacc'],[m.kyc==='verified','KYC verified','kyc'],[lockOn,'App lock (PIN) turned on','lock'],[!!(m.nom&&m.nom.trim()),'Nominee added','prof']];
+ let sc=(m.kyc==='verified'?25:m.kyc==='submitted'?10:0)+(cleanPh(m.ph)?10:0)+(mAcc(m)?10:0)+(m.face?5:0)+(lockOn?5:0)+(m.nom?5:0)+Math.min(25,Math.round(m.dep/2000))+(hist?(od?0:10)+(done?5:0):10);
+ sc=Math.max(0,Math.min(100,sc));const lb=sc>=80?['Excellent','a']:sc>=60?['Good','a']:sc>=40?['Fair','p']:['Building','p'];
+ return{s:sc,lb:lb[0],cls:lb[1],items,done:items.filter(x=>x[0]).length}};
 const V={
 /* ---------- CUSTOMER ---------- */
 home:()=>{const m=myM(),ac=actL(me.e),n0=S.notices[0];
  return`<div class="mcard"><div class="mtop"><b class="serif sn" style="font-size:24px">Society</b>${m.new?'<span class="newtag">New member</span>':'<span class="tag" style="color:var(--gold2)">\u{1F451} Member</span>'}</div><div class="mname">${esc(m.n)}</div><div class="msub">Member No. ${pad(m.no||0)} &middot; KYC ${kycT(m.kyc)}</div><div class="mbal">${inr(m.dep)}<small>\u{1F4B0} Total deposits</small></div></div>
  ${m.new?`<div class="card mb"><h3>\u{1F389} Welcome! Let's get you started</h3>${[['Create your account',1],['Make your first deposit',m.dep>0],['Add Aadhaar & address in KYC (optional)',m.kyc!=='none']].map(x=>`<p class="chk">${x[1]?'\u2705':'\u2B1C'} ${x[0]}</p>`).join('')}</div>`:''}
- <div class="grid">${stat('\u{1F3AF} Loan limit',inr(lim()))}${stat('\u{1F4CA} Loan outstanding',inr(Math.round(outAll(me.e))))}${stat('\u{1F4B8} You can withdraw',inr(wdMax(m)))}</div>
+ ${isBlk(m)?blockBanner():''}<div class="grid">${stat('\u{1F3AF} Loan limit',inr(lim()))}${stat('\u{1F4CA} Loan outstanding',inr(Math.round(outAll(me.e))))}${stat('\u{1F4B8} You can withdraw',inr(wdMax(m)))}</div>
  <p class="hint" style="margin:-6px 0 18px">Loan limit = ${S.mult} times your deposits, minus loans you are still repaying.</p>
  ${ac.map(l=>actCard(l,false)).join('')}
  <div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn" style="flex:1" data-act="toDep">\u{1F4B0} Add deposit</button><button class="btn ghost" style="flex:1" data-act="toReq">\u{1F4DD} Apply for a loan</button></div>
  ${n0?`<div class="card"><h3>\u{1F4E2} Latest notice ${nt(n0.id)}</h3><div class="notice" style="margin:0"><b>${esc(n0.t)}</b><br>${esc(n0.b)}</div></div>`:''}`},
 dep:()=>{const m=myM(),w=S.wd.filter(x=>x.e===me.e);
  return`${S.pay.collect?'':'<div class="card mb"><p style="color:var(--bad)">Online payments are switched off right now. Please pay at the society office.</p></div>'}<div class="card mb"><h3>\u{1F4B0} Add deposit</h3><label>💰 Deposit type</label><select id="dt"><option>Savings</option><option>Monthly deposit</option><option>Fixed deposit</option></select><label>💵 Amount (INR)</label><input id="dep" type="number" placeholder="e.g. 1000"><button class="btn full" data-act="dep" ${S.pay.collect?'':'disabled'}>\u{1F4B3} Pay now</button><p class="hint">Minimum deposit ${inr(S.minDep)}. More deposits raise your loan limit.</p></div>
- <div class="card"><h3>\u{1F4B8} Withdraw</h3><p>You can withdraw up to <b>${inr(wdMax(m))}</b>. This keeps your running loans covered. After approval, the money reaches your payout account in 2 to 3 working days.</p><label>💵 Amount (INR)</label><input id="wa" type="number"><button class="btn full" data-act="wd">\u{1F4E4} Request withdrawal</button>
+ <div class="card"><h3>\u{1F4B8} Withdraw</h3><p>You can withdraw up to <b>${inr(wdMax(m))}</b>. This keeps your running loans covered. After approval, the money reaches your payout account in 2 to 3 working days.</p>${isBlk(m)?blockBanner():''}<label>💵 Amount (INR)</label><input id="wa" type="number" ${isBlk(m)?'disabled':''}><button class="btn full" data-act="wd" ${isBlk(m)?'disabled':''}>\u{1F4E4} Request withdrawal</button>
  ${w.length?`<div class="wrap" style="margin-top:14px"><table><tr><th>Date</th><th>Amount</th><th>Status</th></tr>${w.map(x=>`<tr><td>${x.d}</td><td>${inr(x.amt)}</td><td>${wdSt(x)}</td></tr>`).join('')}</table></div>`:''}</div>`},
 loans:()=>`<div class="seg"><button class="${loanTab==='my'?'on':''}" data-act="ltab" data-t="my">\u{1F4BC} My Loans</button><button class="${loanTab==='apply'?'on':''}" data-act="ltab" data-t="apply">\u{1F4DD} Apply</button></div>${loanTab==='my'?myLoansView():applyView()}`,
 more:()=>{const m=myM();
  if(acSub&&acSec[acSub]){const t=ACC.find(x=>x[0]===acSub);return`<div class="notice" style="margin-bottom:16px"><b>${t[1]} ${t[2]}</b></div>${acSec[acSub]()}`}
- return`<div class="mcard"><div class="mtop"><b class="serif" style="font-size:22px">\u{1F451} My Account</b><span class="vip">\u2B50 Member</span></div><div class="mname">${esc(m.n)}</div><div class="msub">\u{1F4E7} ${esc(m.e)}<br>Member No. ${pad(m.no||0)} &middot; KYC ${kycT(m.kyc)}</div></div>
- <div class="tiles">${ACC.map(t=>`<button class="tile" data-act="acopen" data-k="${t[0]}"><i>${t[1]}</i><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}<button class="tile" data-act="logout"><i>\u{1F6AA}</i><b>Log out</b><small>Sign out safely</small></button></div>`},
+ const T=tierOf(m),sc=trustOf(m),b=isBlk(m),nm=pad(m.no||0),since=m.id>1e12?new Date(m.id).toLocaleDateString('en-IN',{month:'short',year:'numeric'}):'',pg=T.hi?Math.min(100,Math.max(0,Math.round((m.dep-T.lo)/(T.hi-T.lo)*100))):100;
+ const tile=k=>{const x=ACC.find(a=>a[0]===k);return`<button class="tile" data-act="acopen" data-k="${k}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`};
+ const vav=m.face?`<img class="vav" src="${m.face}" alt="">`:`<div class="vav">${esc((m.n||'?').trim().charAt(0).toUpperCase())}</div>`;
+ const qa=(ic,t,a,off)=>`<button type="button" data-act="${a}" ${off?'disabled':''}><i>${ic}</i>${t}</button>`;
+ return`<div class="macc"><div class="macl"><div class="vcard t-${T.k}"><div class="vtop"><b class="serif sn" style="font-size:22px">Society</b><span class="vtier">👑 ${T.n}</span></div>
+ <div class="vmid"><div class="vchip"></div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="opacity:.8"><path d="M8 8c2.5 2.5 2.5 5.5 0 8M12 5c4 4 4 10 0 14M16 3c5.5 5 5.5 13 0 18"/></svg></div>
+ <div class="vnum">MEMBER ID &middot; ${nm}</div>
+ <div class="vwho">${vav}<div><div class="vname">${esc(m.n)}</div><small>${since?'Member since '+since+' · ':''}${esc(m.e)}</small></div></div>
+ <div class="mbal vbal">${inr(m.dep)}<small>💰 Total deposits</small></div>
+ <div class="vchips"><span>🪪 KYC ${kycT(m.kyc)}</span>${b?'<span class="vblk">🚫 BLOCKED</span>':'<span>🟢 Active</span>'}</div></div>
+ ${b?blockBanner():''}
+ <div class="grid mini">${stat('🎯 Loan limit',inr(lim()))}${stat('📊 You owe',inr(Math.round(outAll(me.e))))}${stat('💸 Can withdraw',inr(wdMax(m)))}${stat('🏅 Trust score',sc.s+'/100')}</div>
+ <div class="qa">${qa('💰','Deposit','toDep')}${qa('📝','Loan','toReq',b)}${qa('💸','Withdraw','toDep',b)}${qa('⬇️','Statement','phcsv')}</div>
+</div><div class="macr"><div class="card mb"><div class="lh"><div><h3 style="margin:0">🏅 ${T.n} tier</h3><small class="hint">${T.nx?inr(T.hi-m.dep)+' more in deposits to reach '+T.nx:'You are at the top tier. Thank you for saving with us!'}</small></div><span class="vip">${T.n}</span></div><div class="bar" style="margin-top:12px"><i style="width:${pg}%"></i></div></div>
+ <div class="card mb"><div class="trow"><div class="ring" style="--p:${sc.s}"><b>${sc.s}</b></div><div><h3 style="margin:0">🛡️ Trust score</h3><span class="st ${sc.cls}">${sc.lb}</span><p class="hint" style="margin:6px 0 0">Grows with deposits, verified KYC and on-time EMIs.</p></div></div>
+ <div class="grp" style="margin:16px 0 4px">Complete your profile &middot; ${sc.done}/${sc.items.length}</div>${sc.items.map(x=>`<div class="cl"><span>${x[0]?'✅':'⬜'} ${x[1]}</span>${x[0]?'':`<button class="btn sm ghost" data-act="acopen" data-k="${x[2]}">Add</button>`}</div>`).join('')}</div>
+ ${S.tx.some(x=>x.e===me.e)?`<div class="grp">🧾 Recent activity</div>${S.tx.filter(x=>x.e===me.e).slice(0,3).map(phRow).join('')}<button class="btn ghost full" style="margin:2px 0 6px" data-act="acopen" data-k="ph">View all payments</button>`:''}
+ <div class="grp">💳 Money</div><div class="tiles">${tile('ph')}${tile('payacc')}</div>
+ <div class="grp">🛡️ Profile &amp; security</div><div class="tiles">${tile('prof')}${tile('kyc')}${tile('lock')}${tile('mail')}</div>
+ <div class="grp">🎧 Help &amp; more</div><div class="tiles">${tile('help')}${tile('faq')}${tile('contact')}<button class="tile" data-act="invite"><i>🎁</i><b>Invite friends</b><small>Share on WhatsApp</small></button><button class="tile" data-act="logout"><i>\u{1F6AA}</i><b>Log out</b><small>Sign out safely</small></button></div></div></div>`},
 notice:()=>`${me.r!=='member'&&can('notices')?`<div class="card mb"><h3>\u{1F4E3} New notice</h3><input id="nt" placeholder="Title"><textarea id="nb" rows="2" style="margin-top:8px" placeholder="Details"></textarea><button class="btn" style="margin-top:10px" data-act="npub">\u{1F4E2} Publish</button></div>`:''}<div class="card">${noticeList()}</div>`,
 /* ---------- ADMIN ---------- */
 dash:()=>{const c=cnt(),rows=[['apps','\u{1F4DD} Loan requests waiting',c.apps,can('approve')],['aloans','\u26A0\uFE0F Overdue EMIs',c.aloans,can('approve')],['wd','\u{1F4B8} Withdrawals waiting',c.wd,can('approve')],['mem','\u{1F195} New members / KYC to check',c.mem,can('members')],['tix','\u{1F3A7} Open help desk tickets',c.tix,can('tickets')],['aloans','\u{1F4B8} Loan money waiting to send',S.loans.filter(l=>l.st==='a'&&l.pay==='pending').length,can('payments')],['wd','\u{1F4B8} Withdrawals waiting to send',S.wd.filter(w=>w.st==='a'&&['pending','scheduled','failed'].includes(w.pay)).length,can('payments')]].filter(x=>x[2]&&x[3]);
- return`<div class="grid">${stat('\u{1F465} Members',S.members.length)}${stat('\u{1F4B0} Total deposits',inr(tot()))}${stat('\u{1F4CA} Loans outstanding',inr(Math.round(outTot())))}${stat('\u{1F3E6} Available fund',inr(fund()))}</div>
+ return`<div class="grid">${stat('\u{1F465} Members',S.members.length)}${stat('\u{1F4B0} Total deposits',inr(tot()))}${stat('\u{1F4CA} Loans outstanding',inr(Math.round(outTot())))}${stat('\u{1F3E6} Available fund',inr(fund()))}${stat('🚫 Blocked',S.members.filter(isBlk).length)}</div>
  <div class="card mb"><h3>\u{1F514} Needs your attention</h3>${rows.map(x=>`<button class="att" onclick="goTo('${x[0]}')"><span>${x[1]}</span><b>${x[2]}</b></button>`).join('')||'\u2728 Nothing waiting. All clear.'}</div>
  <div class="card"><h3>\u{1F4E2} Latest notices</h3>${S.notices.slice(0,2).map(n=>`<div class="notice"><b>${esc(n.t)}</b> ${nt(n.id)}<br>${esc(n.b)}</div>`).join('')||'No notices yet.'}</div>`},
 apps:()=>`<div class="card"><h3>\u{1F4DD} Loan requests</h3>${S.loans.length?`<div class="wrap"><table><tr><th>Member</th><th>Loan</th><th>Amount</th><th>Term</th><th>EMI</th><th>Reason</th><th>Member</th><th>Status</th><th></th></tr>${loanRows([...S.loans].sort((a,b)=>(a.st==='p'?0:1)-(b.st==='p'?0:1)),1)}</table></div>`:'No loan requests yet.'}</div>`,
@@ -724,8 +957,12 @@ aloans:()=>{const ac=S.loans.filter(l=>l.st==='a'),pa=S.loans.filter(l=>l.st==='
  <div class="card mb"><h3>\u{1F4BC} Active loans</h3>${ac.length?`<div class="wrap"><table><tr><th>Member</th><th>Loan</th><th>Amount</th><th>EMI</th><th>Paid</th><th>Outstanding</th><th>Next due</th><th>Payout</th><th></th></tr>${ac.map(l=>{const r=sched(l)[l.paid];return`<tr><td>${esc(l.m)}</td><td>${esc(l.prod)}<br><small style="color:var(--mut)">${l.rate}% a year</small></td><td>${inr(l.amt)}</td><td>${inr(Math.round(r.e))}</td><td>${l.paid}/${l.mo}</td><td>${inr(Math.round(outst(l)))}</td><td>${payState(l)==='sent'?fd(r.due):'⏳ After send'} ${overdue(l)?'<span class="st r">⚠️ Overdue</span>':''}</td><td>${payState(l)==='sent'?'<span class="st a">Sent</span>':'<span class="st p">Waiting</span>'}</td><td>${payState(l)==='sent'?`<button class="btn sm" data-act="apay" data-id="${l.id}">\u{1F4B5} Record EMI</button>`:''}${payState(l)==='sent'||!can('payments')?'':` <button class="btn sm" data-act="spay" data-id="${l.id}">\u{1F4E4} Send now</button>`}</td></tr>`}).join('')}</table></div>`:'No active loans.'}</div>
  <div class="card"><h3>\u{1F4DA} Past loans</h3>${pa.length?`<div class="wrap"><table><tr><th>Member</th><th>Loan</th><th>Amount</th><th>Result</th><th>Total paid</th><th>Interest paid</th></tr>${pa.map(l=>`<tr><td>${esc(l.m)}</td><td>${esc(l.prod)}</td><td>${inr(l.amt)}</td><td>${l.st==='c'?`<span class="st a">${l.early?'Closed early':'Completed'}</span>`:'<span class="st r">Declined</span>'}</td><td>${l.st==='c'?inr(l.paidTot||0):'-'}</td><td>${l.st==='c'?inr(l.intPaid||0):'-'}</td></tr>`).join('')}</table></div>`:'No past loans yet.'}</div>`},
 wd:()=>`<div class="card"><h3>\u{1F4B8} Withdrawal requests</h3>${S.wd.length?`<div class="wrap"><table><tr><th>Date</th><th>Member</th><th>Amount</th><th>Status</th><th></th></tr>${S.wd.map(w=>`<tr><td>${w.d}</td><td>${esc(w.m)}${w.st==='p'?'<span class="newtag">New</span>':''}</td><td>${inr(w.amt)}</td><td>${wdSt(w)}</td><td>${w.st==='p'?`<button class="btn sm" data-act="wok" data-id="${w.id}">\u2705 Approve</button> <button class="btn red sm" data-act="wno" data-id="${w.id}">\u274C Decline</button>`:w.st==='a'&&w.pay!=='sent'&&can('payments')?`<button class="btn sm" data-act="wsend" data-id="${w.id}">\u{1F4E4} Send now</button>`:''}</td></tr>`).join('')}</table></div>`:'No withdrawal requests yet.'}</div>`,
-mem:()=>`<div class="row"><div class="card"><h3>\u2795 Add new member</h3><label>👤 Name</label><input id="mn"><label>📧 Gmail</label><input id="me" type="email"><label>📱 Phone *</label><input id="mp" inputmode="tel" maxlength="14" placeholder="10-digit mobile number"><label>💵 Opening deposit (INR)</label><input id="md" type="number" value="500"><button class="btn full" data-act="mem">\u2795 Add member</button></div>
- <div class="card"><h3>\u{1F465} Member list</h3><p class="hint" style="margin:-6px 0 10px">\u{1F396}\uFE0F Tap "Give role" to make any member a Secretary, Manager, Treasurer or any post you type.</p><div class="wrap"><table><tr><th>Member</th><th>Deposit</th><th>KYC</th><th>Role</th>${canDet()?'<th>Details</th>':''}</tr>${S.members.map(m=>{const ur=S.users.find(u=>u.e.toLowerCase()===m.e.toLowerCase());return`<tr><td>${av(m)}${esc(m.n)}${m.new?'<span class="newtag">New</span>':''}<br><small style="color:var(--mut)">No. ${pad(m.no||0)} &middot; ${esc(m.e)}<br>&#128222; ${esc(m.ph||'no phone')}</small></td><td>${inr(m.dep)}</td><td>${kycT(m.kyc)}${m.kyc==='submitted'?`<span class="newtag">New</span>${canDet()?`<br><button class="btn sm" style="margin-top:6px" data-act="kycok" data-id="${m.id}">\u2705 Verify</button>`:''}`:''}</td><td>${ur?`<span class="vip" style="margin:0">${esc(post(ur))}</span>`:'Member'}${can('roles')&&!(ur&&ur.r==='admin')?`<br><button class="btn sm" style="margin-top:6px" data-act="mrole" data-id="${m.id}">\u{1F396}\uFE0F ${ur?'Edit role':'Give role'}</button>`:''}</td>${canDet()?`<td><small>Active loans: <b>${actL(m.e).length}</b><br>Owes: <b>${inr(Math.round(outAll(m.e)))}</b><br>${mAcc(m)||'No payout a/c'}</small><br><button class="btn sm" style="margin-top:6px" data-act="mdet" data-id="${m.id}">&#128065; Full details</button></td>`:''}</tr>`}).join('')}</table></div></div></div>`,
+mem:()=>{const adm=isAdm(),nb=S.members.filter(isBlk).length,nk=S.members.filter(m=>m.kyc!=='verified').length;
+ return`<div class="grid mini">${stat('👥 Members',S.members.length)}${stat('🚫 Blocked',nb)}${stat('🪪 KYC pending',nk)}${stat('💰 Deposits',inr(tot()))}</div>
+<div class="row"><div class="card"><h3>➕ Add new member</h3><label>👤 Name</label><input id="mn"><label>📧 Gmail</label><input id="me" type="email"><label>📱 Phone *</label><input id="mp" inputmode="tel" maxlength="14" placeholder="10-digit mobile number"><label>💵 Opening deposit (INR)</label><input id="md" type="number" value="500"><button class="btn full" data-act="mem">➕ Add member</button></div>
+<div class="card"><h3>👥 Member list</h3><p class="hint" style="margin:-6px 0 10px">${adm?'👑 Main Admin controls: 🪪 fill KYC, 🚫 block (no loan, no withdrawal) or 🗑️ remove any member.':'🎖️ Tap "Give role" to make any member a Secretary, Manager, Treasurer or any post you type.'}</p>
+<div class="seg sm">${[['all','📋 All'],['blk','🚫 Blocked'],['kyc','🪪 KYC pending']].map(f=>`<button class="${memF===f[0]?'on':''}" data-act="mf" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+<input id="mq" placeholder="🔍 Search name, Gmail or phone" value="${esc(memQ)}" style="margin-bottom:10px"><div id="mlist">${memTable()}</div></div></div>${adm?removedCard():''}`},
 tix:()=>`<div class="card"><h3>\u{1F3A7} Help desk tickets</h3>${S.tix.length?S.tix.map(t=>`<div class="notice"><b>${esc(t.sub)}</b> ${t.st==='c'?'<span class="st a">Answered</span>':'<span class="st p">Open</span>'}${t.st==='o'?'<span class="newtag">New</span>':''} <small>${esc(t.m)} &middot; ${t.d}</small><br>${esc(t.msg)}${t.st==='c'?`<br><b>Reply:</b> ${esc(t.rep)}`:`<div style="display:flex;gap:8px;margin-top:8px"><input id="r${t.id}" placeholder="Write a reply"><button class="btn sm" data-act="treply" data-id="${t.id}">💬 Reply &amp; close</button></div>`}</div>`).join(''):'No tickets yet.'}</div>`,
 team:()=>`${tEdit!==null&&S.users[tEdit]?editCard():''}<div class="row"><div class="card"><h3>\u{1F396}\uFE0F Give role & access</h3>
  <label>👥 Pick from existing members</label><select id="tpick"><option value="">-- Select member --</option>${S.members.map(m=>`<option value="${esc(m.e)}" ${pre.e===m.e?'selected':''}>${esc(m.n)} (${esc(m.e)})</option>`).join('')}</select>
@@ -742,11 +979,10 @@ cpay:()=>{const D=cpData(),ov=D.reduce((a,c)=>a+c.od,0),ova=D.reduce((a,c)=>a+c.
  <div class="cptools"><input id="cpq" placeholder="🔍 Search name or Gmail" value="${esc(cpQ)}"><button class="btn ghost sm" id="cpall" data-act="cpall">${cpOpen.size?'⬆️ Collapse all':'⬇️ Expand all'}</button></div><div id="cplist">${cpList()}</div>`},
 contact:()=>`<div class="row"><div class="card"><h3>\u{1F4DE} Contact</h3><p>\u{1F4F1} Phone: ${esc(S.phone)}</p><p>\u{1F4E7} Email: ${esc(S.mail)}</p><p>\u{1F4CD} Address: ${esc(S.addr)}</p></div><div class="card"><h3>\u{1F31F} Our services</h3><p>&bull; Monthly savings and deposits<br>&bull; Loans for members, from the society fund<br>&bull; Withdrawals and EMI tracking<br>&bull; Member help desk</p></div></div>`,
 pay:()=>{const P=S.pay,ok=rzpOn();
- return`<div class="card mb"><div class="lh"><div><h3 style="margin:0">\u{1F4B3} Payment system</h3><small class="hint">${payTag()}</small></div><span class="st ${ok?'a':'p'}">${ok?'Connected':'Demo'}</span></div>
+ return`<div class="card mb"><div class="lh"><div><h3 style="margin:0">\u{1F4B3} Payment system</h3><small class="hint">${payTag()}</small></div><span class="st ${ok?'a':'p'}">${ok?'Connected':'Not connected'}</span></div>
  ${swr('Accept payments','Deposits, EMIs and loan closing by customers','collect')}
  <p class="hint">Loan and withdrawal money is sent manually. Use "Send now" in Active loans and Withdrawals.</p></div>
- <div class="card mb"><h3>\u{1F50C} Razorpay connection</h3><label>🔌 Gateway</label><select id="gw"><option value="demo" ${P.gateway==='demo'?'selected':''}>Demo (testing, no real money)</option><option value="razorpay" ${P.gateway==='razorpay'?'selected':''}>Razorpay</option></select>
- <label>⚙️ Mode</label><select id="gm"><option value="test" ${P.mode==='test'?'selected':''}>Test</option><option value="live" ${P.mode==='live'?'selected':''}>Live</option></select>
+ <div class="card mb"><h3>\u{1F50C} Razorpay connection</h3><label>⚙️ Mode</label><select id="gm"><option value="test" ${P.mode==='test'?'selected':''}>Test</option><option value="live" ${P.mode==='live'?'selected':''}>Live</option></select>
  <label>Razorpay Key ID (public key)</label><input id="gk" value="${esc(P.keyId)}" placeholder="rzp_test_xxxxxxxxxx"><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" style="flex:1" data-act="pgsave">\u{1F4BE} Save</button><button class="btn ghost" style="flex:1" data-act="ptest">\u{1F9EA} Test server</button></div>
  <p class="hint">Never paste the Razorpay Key Secret here. It is stored only in Supabase secrets (see SETUP.md). This page needs only the Key ID.</p></div>
  <div class="card mb"><h3>\u{1F3E6} Society bank accounts</h3>${P.banks.length?`<div class="wrap"><table><tr><th>Account</th><th>Bank</th><th>IFSC</th><th></th></tr>${P.banks.map(b=>`<tr><td>${esc(b.label)}${b.primary?' <span class="st a">Primary</span>':''}<br><small style="color:var(--mut)">${esc(b.holder)} &middot; \u2022\u2022\u2022\u2022${esc(b.last4)}${b.upi?' &middot; '+esc(b.upi):''}</small></td><td>${esc(b.bank)}</td><td>${esc(b.ifsc)}</td><td>${b.primary?'':`<button class="btn sm" data-act="bkprim" data-id="${b.id}">⭐ Make primary</button> `}<button class="btn red sm" data-act="bkrm" data-id="${b.id}">🗑️ Remove</button></td></tr>`).join('')}</table></div>`:'<p style="color:var(--bad)">No bank account added yet.</p>'}
@@ -816,7 +1052,7 @@ let tmArm=0;
 const tmUI=()=>{const c=$('#tmode');if(!c)return;c.classList.toggle('hide',!S.testOn);c.innerHTML=S.testOn?`<i>🧪</i> TEST MODE · ${inr(S.testMoney||0)} · not saved <button type="button" onclick="acts.ttog()">OFF</button>`:''};
 const testCard=()=>!can('settings')?'':`<div class="card mb tmc ${S.testOn?'on':''}" style="max-width:560px"><div class="lh"><div><h3 style="margin:0">🧪 Test money</h3><small class="hint">Practice with fake money. Nothing is saved while ON. Turn OFF to come back to your real data.</small></div><button class="sw ${S.testOn?'on':''}" data-act="ttog" aria-label="Test money on or off"><i></i></button></div>
  <label>💵 Test money amount (INR)</label><div style="display:flex;gap:8px"><input id="tmv" type="number" value="${S.testMoney||100000}"><button class="btn sm" data-act="tset" ${S.testOn?'':'disabled style="opacity:.5"'}>✅ Set</button></div>
- ${S.testOn?'<p class="hint" style="color:var(--ok)">🟢 ON · fund = real fund + '+inr(S.testMoney||0)+'. Payments use demo mode, no real money moves.</p>':'<p class="hint">⚪ OFF · only your real data and real fund are used.</p>'}</div>`;
+ ${S.testOn?'<p class="hint" style="color:var(--ok)">🟢 ON · fund = real fund + '+inr(S.testMoney||0)+'. Payments are practice only, no real money moves.</p>':'<p class="hint">⚪ OFF · only your real data and real fund are used.</p>'}</div>`;
 function coins(n){if(reduced)return;const a=['💰','💸','🪙','✨','🎉'];for(let i=0;i<(n||30);i++){const e=document.createElement('i');e.className='cf coin';e.textContent=a[i%5];e.style.cssText=`left:${Math.random()*100}%;--dx:${(Math.random()-.5)*200}px;animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.5}s;font-size:${18+Math.random()*14}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.seg button,.nav,.tile');if(!b||reduced)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),x=document.createElement('span');x.className='rip';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),650)});
 document.addEventListener('pointermove',e=>{if(reduced||e.pointerType==='touch')return;const c=e.target.closest&&e.target.closest('.stat,.mcard');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${(-y*8).toFixed(1)}deg) rotateY(${(x*10).toFixed(1)}deg) translateY(-2px)`});
@@ -834,13 +1070,13 @@ const acts={
 
  mrole(d){if(!can('roles'))return toast('You do not have access to Team & Access');const m=S.members.find(x=>x.id==d.id),i=S.users.findIndex(u=>u.e.toLowerCase()===m.e.toLowerCase());if(i>=0){tEdit=i}else{tEdit=null;pre={n:m.n,e:m.e}}goTo('team')},
  async dep(){const n=+val('dep'),m=myM(),ty=$('#dt').value;if(!(n>=S.minDep))return toast('Minimum deposit is '+inr(S.minDep));let r;try{r=await collect(n,ty)}catch(x){return toast(x.message)}m.dep+=n;addTx(me.e,ty,n,{m:r.method,r:r.ref});logPay({e:me.e,t:'in',purpose:ty,who:me.n,amt:n,method:r.method,to:bkTxt(),ref:r.ref,st:'Paid'});chk(m);save();confetti(40);toast('Payment received. Deposit added.');re()},
- wd(){const n=+val('wa'),m=myM();if(!(n>0))return toast('Enter an amount');if(n>wdMax(m))return toast('You can withdraw up to '+inr(wdMax(m)));if(!mAcc(m))return toast('Add your payout account first (My Account > Payout Account)');S.wd.push({id:Date.now(),e:me.e,m:me.n,amt:n,st:'p',d:today()});save();toast('Withdrawal requested');re()},
+ wd(){if(meBlocked())return toast(blkMsg);const n=+val('wa'),m=myM();if(!(n>0))return toast('Enter an amount');if(n>wdMax(m))return toast('You can withdraw up to '+inr(wdMax(m)));if(!mAcc(m))return toast('Add your payout account first (My Account > Payout Account)');S.wd.push({id:Date.now(),e:me.e,m:me.n,amt:n,st:'p',d:today()});save();toast('Withdrawal requested');re()},
  async pay(d){const l=S.loans.find(x=>x.id==d.id);if(payState(l)!=='sent')return toast('⏳ EMI starts after the loan money is sent to you.');const e=Math.round(sched(l)[l.paid].e);let r;try{r=await collect(e,'EMI - '+l.prod)}catch(x){return toast(x.message)}payEmi(l,0,r);re()},
  async close(d){const l=S.loans.find(x=>x.id==d.id),b=Math.round(outst(l));let r;try{r=await collect(b,'Close loan - '+l.prod)}catch(x){return toast(x.message)}l.paidTot=(l.paidTot||0)+b;l.st='c';l.early=true;l.closedOn=today();addTx(l.e,'Loan closed early - '+l.prod,b,{m:r.method,r:r.ref});logPay({e:l.e,t:'in',purpose:'Close loan - '+l.prod,who:l.m,amt:b,method:r.method,to:bkTxt(),ref:r.ref,st:'Paid'});logA('Loan closed early by '+l.m+', paid '+inr(b));save();toast('Loan closed. Thank you!');re()},
- req(){const p=S.prods[+val('lp')],a=+val('aa'),m=+val('am'),e=elig();if(!e.ok)return toast(e.ch.find(x=>!x[0])[1]);if(!(a>=S.minLoan))return toast('Minimum loan is '+inr(S.minLoan));if(!(m>=1&&m<=p.max))return toast(p.n+' can be up to '+p.max+' months');if(a>lim())return toast('Amount is above your loan limit of '+inr(lim()));if(a>fund())return toast('The society fund has only '+inr(fund())+' right now');if(!val('aw'))return toast('Write the reason for the loan');if(!val('ag'))return toast('Enter guarantor name');
+ req(){if(meBlocked())return toast(blkMsg);const p=S.prods[+val('lp')],a=+val('aa'),m=+val('am'),e=elig();if(!e.ok)return toast(e.ch.find(x=>!x[0])[1]);if(!(a>=S.minLoan))return toast('Minimum loan is '+inr(S.minLoan));if(!(m>=1&&m<=p.max))return toast(p.n+' can be up to '+p.max+' months');if(a>lim())return toast('Amount is above your loan limit of '+inr(lim()));if(a>fund())return toast('The society fund has only '+inr(fund())+' right now');if(!val('aw'))return toast('Write the reason for the loan');if(!val('ag'))return toast('Enter guarantor name');
   S.loans.push({id:Date.now(),e:me.e,m:me.n,prod:p.n,amt:a,mo:m,rate:p.r,why:val('aw'),g:val('ag'),st:'p',paid:0,paidTot:0,intPaid:0,ts:Date.now(),d:today()});logA('Applied for '+p.n+' of '+inr(a));save();loanTab='my';toast('Loan application submitted');re()},
  ptoggle(d){if(!needP())return;S.pay[d.k]=!S.pay[d.k];logA((S.pay[d.k]?'Switched ON ':'Switched OFF ')+'accepting payments');save();re()},
- pgsave(){if(!needP())return;const P=S.pay,k=val('gk');if(k&&!/^rzp_(test|live)_/.test(k))return toast('Key ID should start with rzp_test_ or rzp_live_');if($('#gw').value==='razorpay'&&!k)return toast('Enter the Razorpay Key ID');P.gateway=$('#gw').value;P.mode=k?(/^rzp_live_/.test(k)?'live':'test'):$('#gm').value;P.keyId=k;logA('Updated payment gateway settings');save();toast(rzpOn()?'Razorpay connected':'Saved (demo mode)');re()},
+ pgsave(){if(!needP())return;const P=S.pay,k=val('gk');if(k&&!/^rzp_(test|live)_/.test(k))return toast('Key ID should start with rzp_test_ or rzp_live_');if(!k)return toast('Enter the Razorpay Key ID');P.gateway='razorpay';P.mode=k?(/^rzp_live_/.test(k)?'live':'test'):$('#gm').value;P.keyId=k;logA('Updated payment gateway settings');save();toast('Razorpay connected');re()},
  async ptest(){try{const j=await api('health');toast(j.ok?'Server OK. Key '+(j.keyId||'not set'):'Server replied, but the Razorpay secret is not set')}catch(x){toast('Server problem: '+x.message)}},
  bkadd(){if(!needP())return;const lab=val('bl'),ah=val('bh'),bn=val('bb'),no=val('bn2').replace(/\s/g,''),ifsc=val('bi').toUpperCase(),upi=val('bu');if(!lab||!ah||!bn)return toast('Enter account name, holder and bank name');if(!/^\d{9,18}$/.test(no))return toast('Account number should be 9 to 18 digits');if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc))return toast('Check the IFSC code');S.pay.banks.push({id:Date.now(),label:lab,holder:ah,bank:bn,last4:no.slice(-4),ifsc,upi,primary:!S.pay.banks.length});logA('Added society bank account '+lab);save();toast('Bank account added');re()},
  bkprim(d){if(!needP())return;S.pay.banks.forEach(b=>b.primary=b.id==d.id);logA('Changed primary bank account');save();toast('Primary account changed');re()},
@@ -848,7 +1084,7 @@ const acts={
  mtog(d){if(!needP())return;const m=S.pay.methods.find(x=>x.id==d.id);m.on=!m.on;logA((m.on?'Turned on ':'Turned off ')+m.n);save();re()},
  madd(){if(!needP())return;const n=val('mname');if(!n)return toast('Enter a method name');S.pay.methods.push({id:'c'+Date.now(),n,on:true,custom:true});logA('Added payment method '+n);save();re()},
  mrm(d){if(!needP())return;S.pay.methods=S.pay.methods.filter(x=>x.id!=d.id);save();re()},
- pasave(){const m=myM(),u=val('pu'),ac=val('pac').replace(/\s/g,''),f=val('pif').toUpperCase(),h=val('pah');if(u){if(!/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(u))return toast('Check your UPI ID');m.upi=u;m.acc='';m.ifsc='';m.ah=''}else{if(!h||!/^\d{9,18}$/.test(ac)||!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(f))return toast('Enter a UPI ID, or full bank details');m.upi='';m.acc=ac;m.ifsc=f;m.ah=h}save();toast('Payout account saved');re()},
+ pasave(){if(meBlocked())return toast(blkMsg);const m=myM(),u=val('pu'),ac=val('pac').replace(/\s/g,''),f=val('pif').toUpperCase(),h=val('pah');if(u){if(!/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(u))return toast('Check your UPI ID');m.upi=u;m.acc='';m.ifsc='';m.ah=''}else{if(!h||!/^\d{9,18}$/.test(ac)||!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(f))return toast('Enter a UPI ID, or full bank details');m.upi='';m.acc=ac;m.ifsc=f;m.ah=h}save();toast('Payout account saved');re()},
  mdet(d){if(!canDet())return toast('You do not have access to member details');const m=S.members.find(x=>x.id==d.id);if(!m)return;const sh=$('#sheet');sh.innerHTML=mDetail(m);sh.classList.remove('hide');$('#mcl').onclick=()=>sh.classList.add('hide')},
  tedit(d){tEdit=+d.id;re()},
  tsave(){const u=S.users[tEdit];u.p=[...document.querySelectorAll('.ep:checked')].map(i=>i.value);u.r=$('#er').value;u.t=val('ept');logA('Changed access of '+u.n);tEdit=null;save();toast('Access saved');re()},
@@ -859,14 +1095,14 @@ const acts={
  prof(){const m=myM(),ph=cleanPh(val('pp'));if(!ph)return toast(PHERR);m.n=val('pn')||m.n;m.ph=ph;m.nom=val('pm');me.n=m.n;save();toast('Profile saved');re()},
  tixnew(){const s=val('ts'),g=val('tm');if(!s||!g)return toast('Enter subject and message');S.tix.unshift({id:Date.now(),e:me.e,m:me.n,sub:s,msg:g,st:'o',rep:'',d:today()});save();toast('Sent to the help desk');re()},
  logout(){askLogout()},
- async ok(d){const l=S.loans.find(x=>x.id==d.id);if(l.amt>fund())return toast('😕 Not enough money in the society fund');l.st='a';l.ts=Date.now();l.pay='pending';logA('Approved '+l.prod+' of '+inr(l.amt)+' for '+l.m);save();confetti();toast('✅ Approved! Now tap 💸 Send now. 🧮 EMI starts after Send done.');re()},
+ async ok(d){const l=S.loans.find(x=>x.id==d.id);if(isBlk(S.members.find(x=>x.e===l.e)))return toast('🚫 This member is blocked. Unblock first to approve.');if(l.amt>fund())return toast('😕 Not enough money in the society fund');l.st='a';l.ts=Date.now();l.pay='pending';logA('Approved '+l.prod+' of '+inr(l.amt)+' for '+l.m);save();confetti();toast('✅ Approved! Now tap 💸 Send now. 🧮 EMI starts after Send done.');re()},
  no(d){const l=S.loans.find(x=>x.id==d.id);l.st='r';logA('Declined '+l.prod+' of '+inr(l.amt)+' for '+l.m);save();toast('❌ Declined');re()},
  apay(d){const q=S.loans.find(x=>x.id==d.id);if(q&&payState(q)!=='sent')return toast('💸 Send the loan money first. EMI starts after Send done.');payEmi(S.loans.find(x=>x.id==d.id),1);re()},
  spay(d){if(!needP())return;const l=S.loans.find(x=>x.id==d.id);if(l)openSend('loan',l)},
- wok(d){const w=S.wd.find(x=>x.id==d.id),m=S.members.find(x=>x.e===w.e);if(m.dep<w.amt)return toast('Member balance is too low');m.dep-=w.amt;w.st='a';w.aTs=Date.now();w.due=addWD(w.aTs,2).getTime();w.by=fd(addWD(w.aTs,3));w.pay='pending';addTx(w.e,'Withdrawal',w.amt);logA('Approved withdrawal '+inr(w.amt)+' for '+w.m);save();confetti(30);toast('Approved. Now send the money from Withdrawals > Send now.');re()},
+ wok(d){const w=S.wd.find(x=>x.id==d.id),m=S.members.find(x=>x.e===w.e);if(isBlk(m))return toast('🚫 This member is blocked. Unblock first to approve.');if(m.dep<w.amt)return toast('Member balance is too low');m.dep-=w.amt;w.st='a';w.aTs=Date.now();w.due=addWD(w.aTs,2).getTime();w.by=fd(addWD(w.aTs,3));w.pay='pending';addTx(w.e,'Withdrawal',w.amt);logA('Approved withdrawal '+inr(w.amt)+' for '+w.m);save();confetti(30);toast('Approved. Now send the money from Withdrawals > Send now.');re()},
  wsend(d){if(!needP())return;const w=S.wd.find(x=>x.id==d.id);if(w)openSend('wd',w)},
  wno(d){const w=S.wd.find(x=>x.id==d.id);w.st='r';logA('Declined withdrawal '+inr(w.amt)+' for '+w.m);save();toast('❌ Declined');re()},
- mem(){const n=val('mn'),e=val('me').toLowerCase();if(!n||!e)return toast('Enter name and Gmail');if(S.members.some(x=>x.e.toLowerCase()===e))return toast('This Gmail is already a member');const ph=cleanPh(val('mp'));if(!ph)return toast(PHERR);const dep=+val('md')||0;S.members.push({id:Date.now(),no:S.members.length+1,n,e,ph,dep,kyc:'none',nom:'',new:true});if(dep>0)addTx(e,'Opening deposit',dep);logA('Added member '+n);save();toast('Member added');re()},
+ mem(){const n=val('mn'),e=val('me').toLowerCase();if(!n||!e)return toast('Enter name and Gmail');if(S.members.some(x=>x.e.toLowerCase()===e))return toast('This Gmail is already a member');const ph=cleanPh(val('mp'));if(!ph)return toast(PHERR);const dep=+val('md')||0;S.removed=(S.removed||[]).filter(x=>x!==e);S.members.push({id:Date.now(),no:Math.max(0,...S.members.map(x=>x.no||0))+1,n,e,ph,dep,kyc:'none',nom:'',new:true});if(dep>0)addTx(e,'Opening deposit',dep);logA('Added member '+n);save();toast('Member added');re()},
  kycok(d){if(!canDet())return toast('You do not have access to member details');const m=S.members.find(x=>x.id==d.id);m.kyc='verified';chk(m);logA('Verified KYC of '+m.n);save();toast('KYC verified');re()},
  treply(d){const t=S.tix.find(x=>x.id==d.id),r=val('r'+d.id);if(!r)return toast('Write a reply');t.rep=r;t.st='c';logA('Replied to ticket: '+t.sub);save();toast('Ticket closed');re()},
  tadd(){const n=val('tn'),e=val('te').toLowerCase();if(!n||!e)return toast('Enter name and Gmail');if(S.users.some(u=>u.e.toLowerCase()===e))return toast('This Gmail already has access');S.users.push({n,e,r:$('#tr').value,t:val('tt'),p:[...document.querySelectorAll('#tp input:checked')].map(i=>i.value)});logA('Gave '+(val('tt')||ROLES[$('#tr').value])+' access to '+n);pre={};save();$('#as').innerHTML=asOpts();toast(n+' now has access');re()},
@@ -892,32 +1128,71 @@ Object.assign(acts,{
  tset(){if(!S.testOn)return;const a=Math.round(+val('tmv'));if(!(a>0))return toast('Enter the test money amount');S.testMoney=a;tmUI();re();coins(20);toast('🧪 Test money set to '+inr(a))},
  cpall(){const D=cpData();if(cpOpen.size<D.length)D.forEach(c=>cpOpen.add(c.e));else cpOpen.clear();const L=$('#cplist');if(L)L.innerHTML=cpList();const b=$('#cpall');if(b)b.textContent=cpOpen.size?'⬆️ Collapse all':'⬇️ Expand all'}
 });
+Object.assign(acts,{
+ mf(d){memF=d.f;re()},
+ invite(){const t='Join '+S.name+' - save together, grow together. '+location.href.split('#')[0];window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')},
+ mrestore(d){if(!needAdm())return;S.removed=(S.removed||[]).filter(x=>x!==d.e);save();toast('♻️ Restored. They can sign in again as a new member.');re()},
+ munblock(d){if(!needAdm())return;const m=S.members.find(x=>x.id==d.id);if(!m)return;m.blocked=false;delete m.blockReason;delete m.blockedAt;delete m.blockedBy;save();toast('✅ '+m.n+' is unblocked');re()},
+ mblock(d){if(!needAdm())return;const m=S.members.find(x=>x.id==d.id);if(!m)return;
+  const pend=S.loans.filter(l=>l.e===m.e&&l.st==='p').length+S.wd.filter(w=>w.e===m.e&&w.st==='p').length;
+  shOpen(`<div class="sh"><h3>🚫 Block ${esc(m.n)}?</h3><p class="hint">After blocking, this member can NOT apply for a loan or withdraw money, and nobody can approve or send them money. They can still log in, see their account and pay EMIs.</p><label>📝 Reason (shown to the member)</label><input id="brs" maxlength="120" placeholder="e.g. KYC not complete / EMI overdue"><label class="mth" style="margin-top:12px"><input type="checkbox" id="bdec" ${pend?'checked':''}>Also decline their ${pend} pending request(s)</label><button class="btn red full" id="bok">🚫 Yes, block now</button><button class="btn ghost full" id="bno" style="margin-top:10px">✖️ Cancel</button></div>`);
+  $('#bno').onclick=shClose;
+  $('#bok').onclick=()=>{m.blocked=true;m.blockedAt=Date.now();m.blockedBy=me.n;m.blockReason=val('brs').slice(0,120);
+   if($('#bdec').checked){S.loans.forEach(l=>{if(l.e===m.e&&l.st==='p')l.st='r'});S.wd.forEach(w=>{if(w.e===m.e&&w.st==='p')w.st='r'})}
+   save();shClose();toast('🚫 '+m.n+' is blocked');re()}},
+ kycfill(d){if(!needAdm())return;const m=S.members.find(x=>x.id==d.id);if(!m)return;const v=PV().find(x=>x.e===m.e)||{};
+  shOpen(`<div class="sh" style="max-height:88vh;overflow:auto"><h3>🪪 KYC of ${esc(m.n)}</h3><p class="hint">Fill or correct this member's KYC. Only the Main Admin can do this.</p>
+<label>🪪 Aadhaar number</label><input id="akd" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12-digit Aadhaar number" value="${esc(v.aad?String(v.aad).replace(/(\d{4})(?=\d)/g,'$1 '):'')}">
+<label>🏠 Address / village</label><textarea id="aka" rows="2">${esc(v.addr||'')}</textarea>
+<label>🏙️ City / district</label><input id="akc" value="${esc(v.city||'')}">
+<label>📮 PIN code</label><input id="akp" inputmode="numeric" maxlength="6" value="${esc(v.pin||'')}">
+<label>📱 Phone</label><input id="akh" inputmode="tel" maxlength="14" value="${esc(m.ph||'')}">
+<label>👪 Nominee</label><input id="akn" value="${esc(m.nom||'')}">
+<label>✅ KYC status</label><select id="aks"><option value="verified" ${m.kyc==='verified'?'selected':''}>Verified</option><option value="submitted" ${m.kyc==='submitted'?'selected':''}>Under review</option><option value="none" ${m.kyc==='none'?'selected':''}>Not submitted</option></select>
+<button class="btn full" id="aksv">💾 Save KYC</button><button class="btn ghost full" id="akcl" style="margin-top:10px">✖️ Close</button></div>`);
+  $('#akcl').onclick=shClose;
+  $('#aksv').onclick=()=>{const aad=val('akd').replace(/\D/g,''),pin=val('akp').replace(/\D/g,''),st=$('#aks').value,phr=val('akh');
+   if(aad&&aad.length!==12)return toast('Aadhaar number must be 12 digits');if(val('akp')&&pin.length!==6)return toast('PIN code must be 6 digits');
+   if(st==='verified'&&!aad)return toast('Enter the Aadhaar number to mark KYC as verified');
+   let ph=m.ph;if(phr){ph=cleanPh(phr);if(!ph)return toast('Enter a valid 10-digit phone number')}
+   let q=PV().find(x=>x.e===m.e);if(!q){q={id:m.id,e:m.e};PV().push(q)}
+   if(aad)q.aad=aad;else delete q.aad;q.addr=val('aka');q.city=val('akc');q.pin=pin;q.kycBy=me.n;q.kycOn=Date.now();
+   m.ph=ph;m.nom=val('akn');m.kyc=st;if(st==='verified')chk(m);
+   save();shClose();toast('🪪 KYC saved for '+m.n);re()}},
+ mdel(d){if(!needAdm())return;const m=S.members.find(x=>x.id==d.id);if(!m)return;
+  const ur=S.users.find(u=>u.e.toLowerCase()===m.e.toLowerCase()),ac=actL(m.e).length;
+  const kv=`<div class="kv" style="margin:10px 0"><div><span>Deposit</span><b>${inr(m.dep)}</b></div><div><span>Active loans</span><b>${ac}</b></div><div><span>Owes</span><b>${inr(Math.round(outAll(m.e)))}</b></div></div>`;
+  if(ac||ur){shOpen(`<div class="sh"><h3>🗑️ Remove ${esc(m.n)}</h3>${kv}<p style="color:var(--bad)">${ac?'This member still has a running loan. The loan must be fully repaid or closed first.':'This member has a team role. Remove the role from Team &amp; Access first.'}</p><button class="btn full" id="dno">✖️ Close</button></div>`);$('#dno').onclick=shClose;return}
+  shOpen(`<div class="sh"><h3>🗑️ Remove ${esc(m.n)}?</h3>${kv}<p class="hint">The member and their KYC details are deleted. Pending loan and withdrawal requests are declined.${m.dep>0?' <b style="color:var(--bad)">Their deposit of '+inr(m.dep)+' will be erased from the books. Settle it with the member first.</b>':''}</p><label class="mth"><input type="checkbox" id="dban" checked>Do not let this Gmail sign in again</label><button class="btn red full" id="dok">🗑️ Remove member</button><button class="btn ghost full" id="dno" style="margin-top:10px">✖️ Cancel</button></div>`);
+  $('#dno').onclick=shClose;let armed=0;
+  $('#dok').onclick=function(){if(!armed){armed=1;this.textContent='👆 Tap again to remove permanently';return}
+   const e=m.e.toLowerCase();S.loans.forEach(l=>{if(l.e===m.e&&l.st==='p')l.st='r'});S.wd.forEach(w=>{if(w.e===m.e&&w.st==='p')w.st='r'});
+   S.members=S.members.filter(x=>x.id!==m.id);S.priv=PV().filter(x=>x.e!==m.e);
+   if($('#dban').checked&&!(S.removed||[]).includes(e))S.removed=(S.removed||[]).concat(e);
+   save();shClose();$('#as').innerHTML=asOpts();toast('🗑️ '+m.n+' removed');re()}}
+});
 let mailNew='';
-const mailCard=()=>`<div class="card mb"><h3>📧 Change my Gmail</h3><p>Current: <b>${esc(me.e)}</b></p>${mailNew?`<p class="hint">We sent an OTP to <b>${esc(mailNew)}</b>.</p><label>🔢 Enter OTP</label><input id="mo" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><button class="btn full" data-act="mailok">✅ Verify & change</button><button class="btn ghost full" style="margin-top:10px" data-act="mailx">🚫 Cancel</button>`:`<label>📧 New Gmail</label><input id="mn1" type="email" placeholder="new@gmail.com"><button class="btn full" data-act="mailsend">📨 Send OTP</button>`}<p class="hint">Your deposits, loans, role and history stay the same. You will sign in again with the new Gmail.</p></div>`;
+const mailCard=()=>`<div class="card mb"><h3>📧 Change my Gmail</h3><p>Current: <b>${esc(me.e)}</b></p>${mailNew?`<p class="hint">We sent an OTP to <b>${esc(mailNew)}</b>.</p><label>🔢 Enter OTP</label><input id="mo" inputmode="numeric" maxlength="10" placeholder="OTP from your new email" autocomplete="one-time-code"><button class="btn full" data-act="mailok">✅ Verify & change</button><button class="btn ghost full" style="margin-top:10px" data-act="mailx">🚫 Cancel</button>`:`<label>📧 New Gmail</label><input id="mn1" type="email" placeholder="new@gmail.com"><button class="btn full" data-act="mailsend">📨 Send OTP</button>`}<p class="hint">Your deposits, loans, role and history stay the same. You will sign in again with the new Gmail.</p></div>`;
 V.mail=()=>mailCard();
 Object.assign(acts,{
  async mailsend(){if(!AUTH.ready)return toast('Not available in testing mode');const n=val('mn1').toLowerCase();if(!okMail(n))return toast('Enter a valid Gmail');const a=await sb.rpc('request_email_change',{p_new:n});if(a.error)return toast(a.error.message);const b=await sb.auth.updateUser({email:n});if(b.error)return toast(b.error.message);mailNew=n;toast('OTP sent to '+n);re()},
  async mailok(){const t=val('mo');if(t.length<6)return toast('Enter the OTP');const v=await sb.auth.verifyOtp({email:mailNew,token:t,type:'email_change'});if(v.error)return toast(v.error.message);const f=await sb.rpc('finish_email_change');if(f.error)return toast('Verified, but update failed: '+f.error.message);mailNew='';AUTH.ready=0;toast('Gmail changed. Please sign in with '+f.data);setTimeout(logout,1800)},
  mailx(){mailNew='';re()}});
-function confetti(n){if(reduced)return;const c=['#f2d472','#d4af37','#34d399','#4fd1c5','#ff6b9a','#fff'];for(let i=0;i<(n||60);i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${c[i%6]};--dx:${(Math.random()-.5)*240}px;animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s;border-radius:${i%3?'2px':'50%'}`;document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}}
+function confetti(n){if(reduced)return;const c=['#f2d472','#d4af37','#3469d3','#4f57d1','#ff6b9a','#fff'];for(let i=0;i<(n||60);i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${c[i%6]};--dx:${(Math.random()-.5)*240}px;animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s;border-radius:${i%3?'2px':'50%'}`;document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}}
 function countUp(el){if(reduced)return;const t=el.firstChild&&el.firstChild.nodeType===3?el.firstChild:null;if(!t)return;const s0=t.nodeValue,m=s0.match(/^(\u20B9)?([\d,]+)$/);if(!m)return;const to=+m[2].replace(/,/g,'');if(!to)return;const st=performance.now();(function f(n){const p=Math.min(1,(n-st)/900);t.nodeValue=(m[1]||'')+Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f);else t.nodeValue=s0})(st)}
 $('#view').onclick=e=>{const b=e.target.closest('[data-act]');if(b&&acts[b.dataset.act])acts[b.dataset.act](b.dataset)};
-$('#view').oninput=e=>{if(['aa','am'].includes(e.target.id))calc();if(e.target.id==='cpq'){cpQ=e.target.value;const L=$('#cplist');if(L)L.innerHTML=cpList()}};
+$('#view').oninput=e=>{if(['aa','am'].includes(e.target.id))calc();if(e.target.id==='mq'){memQ=e.target.value;const L=$('#mlist');if(L){L.innerHTML=memTable();cardify()}}if(e.target.id==='cpq'){cpQ=e.target.value;const L=$('#cplist');if(L)L.innerHTML=cpList()}};
 $('#view').onchange=e=>{if(e.target.id==='tr')fillPerms();if(e.target.id==='lp')calc();if(e.target.id==='tpick'){const m=S.members.find(x=>x.e===e.target.value);if(m){$('#tn').value=m.n;$('#te').value=m.e}}};
 const okMail=e=>/^\S+@\S+\.\S+$/.test(e),back=()=>location.origin+location.pathname;
 $('#lf').onsubmit=e=>e.preventDefault();
 $('#gsign').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back()}});
 const lmsg=(t,ok)=>{const e=$('#lerr');e.textContent=t;e.classList.toggle('ok',!!ok)};
 const lmail=()=>{const e=$('#lem').value.trim().toLowerCase();if(!okMail(e)){lmsg('Enter a valid email');return ''}return e};
-let otpBusy=0,otpCool=0;
-const showOtpBox=e=>{$('#lem').disabled=true;$('#osend').classList.add('hide');$('#obox').classList.remove('hide');$('#lotp').value='';$('#lotp').focus();lmsg('Code sent to '+e+' (arrives in a few seconds)',1)};
-const hideOtpBox=()=>{$('#lem').disabled=false;$('#obox').classList.add('hide');$('#osend').classList.remove('hide')};
-const coolDown=()=>{const b=$('#oresend');otpCool=30;b.disabled=true;const t=setInterval(()=>{otpCool--;if(otpCool<=0){clearInterval(t);b.disabled=false;b.textContent='\u{1F504} Resend OTP'}else b.textContent='\u{1F504} Resend in '+otpCool+'s'},1000)};
-const sendOtp=()=>{const e=lmail();if(!e||otpBusy||otpCool>0)return;otpBusy=1;showOtpBox(e);coolDown();
- sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,emailRedirectTo:back()}}).then(r=>{otpBusy=0;if(r.error){otpCool=0;$('#oresend').disabled=false;$('#oresend').textContent='\u{1F504} Resend OTP';hideOtpBox();lmsg(r.error.message)}}).catch(x=>{otpBusy=0;otpCool=0;$('#oresend').disabled=false;hideOtpBox();lmsg('Could not send OTP. Check internet and try again.')})};
+let otpBusy=0;
+const sendOtp=async()=>{const e=lmail();if(!e||otpBusy)return;otpBusy=1;lmsg('Sending OTP...',1);const r=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,emailRedirectTo:back()}});otpBusy=0;if(r.error)return lmsg(r.error.message);$('#lem').disabled=true;$('#osend').classList.add('hide');$('#obox').classList.remove('hide');$('#lotp').value='';$('#lotp').focus();lmsg('OTP sent to '+e,1)};
 $('#osend').onclick=sendOtp;$('#oresend').onclick=sendOtp;
-$('#ochange').onclick=()=>{hideOtpBox();lmsg('');$('#lem').focus()};
-$('#overify').onclick=async()=>{const e=lmail(),t=$('#lotp').value.trim();if(!e)return;if(!/^\d{6}$/.test(t))return lmsg('Enter the 6-digit code from your email');lmsg('Verifying...',1);let r=await sb.auth.verifyOtp({email:e,token:t,type:'email'});if(r.error)r=await sb.auth.verifyOtp({email:e,token:t,type:'signup'});if(r.error)lmsg(r.error.message.indexOf('expired')>-1||r.error.message.indexOf('invalid')>-1?'Wrong or expired code. Tap Resend OTP.':r.error.message)};
+$('#ochange').onclick=()=>{$('#lem').disabled=false;$('#obox').classList.add('hide');$('#osend').classList.remove('hide');lmsg('');$('#lem').focus()};
+$('#overify').onclick=async()=>{const e=lmail(),t=$('#lotp').value.trim();if(!e)return;if(t.length<6)return lmsg('Enter the OTP from your email');lmsg('Verifying...',1);const r=await sb.auth.verifyOtp({email:e,token:t,type:'email'});if(r.error)lmsg(r.error.message)};
 $('#lem').onkeydown=e=>{if(e.key==='Enter')$('#osend').click()};
 $('#lotp').onkeydown=e=>{if(e.key==='Enter')$('#overify').click()};
 sb.auth.onAuthStateChange((ev,ss)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>{const p=prompt('New password (6+ characters)');if(p)sb.auth.updateUser({password:p}).then(r=>toast(r.error?r.error.message:'Password updated'))},0);else if(ss&&ss.user&&!me)setTimeout(()=>enter(ss.user.email),0);else if(!ss)document.body.classList.remove('rest')});
